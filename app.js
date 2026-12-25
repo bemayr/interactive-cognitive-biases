@@ -45,7 +45,7 @@
       live.rest.replaceChildren(...entryRest(b));
       live.rest.style.visibility = "";
       if (view === "bias" && here() !== b.id) { history.replaceState(null, "", to(b.id)); document.title = b.title; wheel.select(b.id); }
-    }, 200);
+    }, 140);
   };
   const showHub = (b) => {
     if (live) return follow(b);

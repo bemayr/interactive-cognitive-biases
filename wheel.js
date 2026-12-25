@@ -192,21 +192,27 @@
       ctx.globalAlpha = 1;
     }
 
+    /* How long each movement takes to cover most of its distance, in ms. Lower is snappier. */
+    const GLIDE = 30, OPEN = 55, REARRANGE = 650;
+    let before = 0;
+
     function frame(now) {
       raf = 0;
+      const dt = before ? Math.min(50, Math.max(1, now - before)) : 16.7;
+      const part = (ms) => (still.matches ? 1 : 1 - Math.exp(-dt / ms));
       let busy = false;
       if (anim < 1) {
-        anim = Math.min(1, (now - animStart) / 1100);
+        anim = Math.min(1, Math.max(0, now - animStart) / REARRANGE);
         const e = ease(anim);
         for (const l of leaves) { l.a = l.a0 + (l.to - l.a0) * e; l.ga = l.ga0 + (l.gto - l.ga0) * e; }
         busy = true;
       }
-      const q = still.matches ? 1 : 0.22;
+      const q = part(GLIDE);
       const df = wrap(focusTo - focus);
       if (Math.abs(df) > 0.0005) { focus += df * (power < 0.05 ? 1 : q); busy = true; } else focus = focusTo;
-      if (Math.abs(powerTo - power) > 0.002) { power += (powerTo - power) * (still.matches ? 1 : 0.13); busy = true; } else power = powerTo;
+      if (Math.abs(powerTo - power) > 0.002) { power += (powerTo - power) * part(OPEN); busy = true; } else power = powerTo;
       if (dial && !drag) {
-        if (Math.abs(speed) > 0.0006) { rot += speed; speed *= 0.94; busy = true; if (Math.abs(speed) <= 0.0006) spinTo(nearest()); }
+        if (Math.abs(speed) > 0.0006) { rot += (speed * dt) / 16.7; speed *= Math.pow(0.94, dt / 16.7); busy = true; if (Math.abs(speed) <= 0.0006) spinTo(nearest()); }
         else if (rotTo !== null) {
           const d = wrap(rotTo - rot);
           if (Math.abs(d) > 0.0002) { rot += d * q; busy = true; } else { rot = rotTo; rotTo = null; }
@@ -214,6 +220,7 @@
       }
       draw();
       if (dial && order.length) setHover(nearest());
+      before = busy ? now : 0;
       if (busy) kick();
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
