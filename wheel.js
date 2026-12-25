@@ -28,7 +28,7 @@
     const byId = new Map(leaves.map((l) => [l.b.id, l]));
 
     let order = [], sections = [], groups = [];
-    let W = 0, H = 0, dial = false, G = {};
+    let longest = 0, W = 0, H = 0, dial = false, G = {};
     let focus = 0, focusTo = 0, power = 0, powerTo = 0, rot = 0, rotTo = null, speed = 0;
     let hover = null, selected = null, anim = 1, animStart = 0, raf = 0, drag = null;
 
@@ -83,6 +83,7 @@
       }
       leavesEl.setAttribute("font-size", G.font);
       leaves.forEach((l) => { l.len = l.text.getComputedTextLength(); });
+      longest = Math.max(...leaves.map((l) => l.len));
       titles.style.display = dial ? "none" : "";
       if (dial) { powerTo = power = 1; focus = focusTo = Math.PI / 2; spinTo(selected || hover || order[0], true); }
       else { rot = 0; rotTo = null; speed = 0; hover = null; refocus(); }
@@ -98,11 +99,11 @@
     const px = (a, r) => (G.cx + r * Math.sin(a)).toFixed(1) + " " + (G.cy - r * Math.cos(a)).toFixed(1);
     const link = (a, ra, b, rb) => { const m = (ra + rb) / 2; return `M${px(a, ra)}C${px(a, m)} ${px(b, m)} ${px(b, rb)}`; };
 
-    /* The largest scale at which a label still ends inside the stage, above and below. */
+    /* The largest scale at which labels still fit above and below. Mostly shared, so neighbours match in size. */
     function room(l, a) {
       if (dial) return G.mag;
       const c = Math.abs(Math.cos(a));
-      return c < 0.3 ? G.mag : Math.max(0.5, Math.min(G.mag, (G.cy / c - G.leaf) / (l.len * 1.08 + 12)));
+      return c < 0.3 ? G.mag : Math.max(0.5, Math.min(G.mag, ((G.cy + (Math.cos(a) > 0 ? 48 : 6)) / c - G.leaf) / (Math.max(l.len, longest * 0.8) * 1.08 + 12)));
     }
 
     function draw() {

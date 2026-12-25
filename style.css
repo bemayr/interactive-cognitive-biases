@@ -31,9 +31,11 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-header { flex: none; display: flex; align-items: baseline; gap: 32px; padding: 20px 32px 12px; position: relative; z-index: 2; }
+header { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 480px); align-items: baseline; padding: 20px 0 12px 32px; position: relative; z-index: 2; pointer-events: none; }
+header a { pointer-events: auto; }
+.brand { justify-self: start; }
 .brand { font-weight: 700; font-size: 20px; text-decoration: none; }
-nav { display: flex; gap: 24px; }
+nav { display: flex; gap: 24px; padding-left: 24px; }
 nav a { text-decoration: none; color: var(--soft); padding: 4px 0; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
@@ -152,9 +154,9 @@ output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numer
 
 @media (max-width: 819px) {
   body { height: auto; min-height: 100dvh; }
-  header { padding: 14px 20px 8px; justify-content: space-between; gap: 16px; }
+  header { display: flex; padding: 14px 20px 8px; justify-content: space-between; gap: 16px; }
   .brand { font-size: 17px; }
-  nav { gap: 18px; font-size: 15px; }
+  nav { gap: 18px; font-size: 15px; padding: 0; }
   main { display: block; }
   #stage { height: calc(100dvh - 50px); max-height: 760px; overflow: hidden; }
   #wheel { height: calc(100% - 190px); overflow: hidden; touch-action: none; cursor: grab; }
