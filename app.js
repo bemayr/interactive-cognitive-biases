@@ -32,9 +32,19 @@
   const open = (b) => { if (live) live.el.scrollIntoView({ behavior: "smooth" }); else go(b.id); };
   /* On a phone, the entry under the dial follows the dial. The rest of it waits until the dial has settled. */
   let live = null, settle = 0;
+  /* Above the dial: the whole wheel in small, and which part of it you're in. */
+  const mini = h("canvas", { width: 1, height: 1, "aria-hidden": "true" });
+  const where = h("div", { className: "where" }, mini, h("p", {}, h("strong", {}), h("span", {})));
+  const place = (b) => {
+    const [title, text] = { why: [b.section.title, b.group.text], where: [PLACES[b.place], "Where you meet it"], az: [b.name[0], "A to Z"] }[arrangement];
+    where.dataset.sec = arrangement === "why" ? b.sec : "";
+    where.querySelector("strong").textContent = title;
+    where.querySelector("span").textContent = text;
+  };
   const follow = (b) => {
     if (!b || live.b === b) return;
     live.b = b;
+    place(b);
     live.el.dataset.sec = b.sec;
     live.head.replaceChildren(...entryHead(b));
     live.rest.style.visibility = "hidden";
@@ -62,7 +72,7 @@
     if (dial) return;
     Object.assign(hub.style, { left: cx + "px", top: cy + "px", width: r * 1.66 + "px", height: r * 1.5 + "px", fontSize: Math.max(11.5, 17 * u) + "px" });
   };
-  const arrange = (key, instant) => { arrangement = key; wheel.arrange(ARRANGE[key][1](), instant); };
+  const arrange = (key, instant) => { arrangement = key; wheel.arrange(ARRANGE[key][1](), instant); if (live?.b) place(live.b); };
   const rest = (...nodes) => { hubRest = nodes.length ? nodes : null; showHub(null); };
 
   const biasLink = (b, extra) => h("li", { "data-sec": b.sec }, h("a", { href: to(b.id) }, b.name), extra ? h("div", {}, extra) : null);
@@ -104,8 +114,15 @@
       const head = h("div", { className: "stack", "aria-live": "polite" }), tail = h("div", { className: "stack" });
       live = { b: null, head, rest: tail, el: h("article", { className: "stack entry" }, head, tail) };
     }
-    panel.replaceChildren(h("div", { className: "stack" }, h("div", { className: "find" }, search), results, live?.el, more));
-    if (!live) rest();
+    panel.replaceChildren(h("div", { className: "stack" }, h("div", { className: "find" }, search), live && where, results, live?.el, more));
+    if (live) wheel.mini(mini); else rest();
+    const finding = (on) => { document.body.classList.toggle("finding", on); $("#find").setAttribute("aria-expanded", String(on)); };
+    finding(!!query);
+    $("#find").onclick = () => {
+      const on = !document.body.classList.contains("finding");
+      finding(on);
+      if (on) search.focus(); else { search.value = ""; update(); }
+    };
     update();
   }
 

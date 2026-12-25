@@ -42,7 +42,7 @@
             l.to = (at + 0.5) * step; l.gto = mid; at += 1;
             order.push(l);
           });
-          return { a: mid, sec: sec.sec };
+          return { a: mid, sec: sec.sec, ids, from: (at - ids.length + 0.5) * step, till: (at - 0.5) * step };
         });
         const mid = ((from + at) / 2) * step;
         mine.forEach((g) => { g.root = mid; groups.push(g); });
@@ -56,7 +56,7 @@
     }
 
     let ink = {}, sheets = new Map(), dpr = 1, lit = false;
-    const face = (px, bold) => `${bold ? 700 : 400} condensed ${px}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+    const face = (px, bold) => `${bold ? 700 : 400} ${px}px "Archivo Narrow", "Helvetica Neue", Arial, sans-serif`;
 
     function readColours() {
       const css = getComputedStyle(document.documentElement);
@@ -123,7 +123,7 @@
 
     /* The largest scale at which labels still fit on the canvas. Mostly shared, so neighbours match in size. */
     function room(l, a) {
-      if (dial) return G.mag;
+      if (dial) return Math.min(G.mag, (W - X(a, G.leaf) - 8) / (l.len * 1.06 + 9));
       const c = Math.cos(a), n = Math.abs(Math.sin(a));
       const up = c > 0 ? G.cy - 8 : H + G.top - G.cy - 2;
       const reach = Math.min(Math.abs(c) < 0.3 ? 1e9 : up / Math.abs(c), n < 0.3 ? 1e9 : (G.cx - 4) / n);
@@ -190,6 +190,25 @@
       shown.filter((l) => !isOn(l)).forEach((l) => drawLeaf(l, false));
       shown.filter(isOn).forEach((l) => drawLeaf(l, true));
       ctx.globalAlpha = 1;
+      if (dial && mini?.isConnected) drawMini();
+    }
+
+    /* The whole wheel in small, turning along, with the current group in full colour. */
+    let mini = null;
+    function drawMini() {
+      const S = mini.clientWidth, c = mini.getContext("2d"), px = Math.round(S * dpr), now = nearest();
+      if (!S) return;
+      if (mini.width !== px) mini.width = mini.height = px;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S, S); c.lineCap = "round";
+      const at = (a, r) => [S / 2 + r * Math.sin(a), S / 2 - r * Math.cos(a)];
+      for (const g of groups) {
+        const on = now && g.ids.includes(now.b.id), R = S / 2 - 3.5;
+        c.strokeStyle = g.sec ? ink[g.sec] : ink.ink; c.globalAlpha = on ? 1 : 0.38;
+        c.lineWidth = on ? 6 : 4; c.beginPath(); c.arc(S / 2, S / 2, R, g.from + rot - Math.PI / 2, g.till + rot - Math.PI / 2); c.stroke();
+        c.lineWidth = on ? 2.4 : 1.3; c.beginPath();
+        const h = S * 0.1, m = (h + R) / 2;
+        c.moveTo(...at(g.root + rot, h)); c.bezierCurveTo(...at(g.root + rot, m), ...at(g.a + rot, m), ...at(g.a + rot, R)); c.stroke();
+      }
     }
 
     /* How long each movement takes to cover most of its distance, in ms. Lower is snappier. */
@@ -308,11 +327,16 @@
       },
       order: () => order.map((l) => l.b),
       measure,
+      mini(el) {
+        mini = el;
+        el.onclick = (e) => { const r = el.getBoundingClientRect(); spinTo(nearest(Math.atan2(e.clientX - r.left - r.width / 2, r.top + r.height / 2 - e.clientY))); };
+        kick();
+      },
     };
     new ResizeObserver(measure).observe(canvas);
     readColours();
     matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColours(); kick(); });
-    Promise.all([400, 700].map((w) => document.fonts.load(`${w} condensed 12px Archivo`))).then(measure, () => {});
+    Promise.all([400, 700].map((w) => document.fonts.load(`${w} 12px "Archivo Narrow"`))).then(measure, () => {});
     return api;
   };
 })();

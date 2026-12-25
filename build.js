@@ -21,7 +21,7 @@ const setId = SITE + "#biases";
 function page({ at, view, title, description, social, body, data }) {
   const base = "../".repeat(at.split("/").length - 1) || "./";
   const nav = (name) => (view === name ? ' aria-current="page"' : "");
-  const brand = `<a href="./">Cognitive biases</a>`;
+  const brand = `<a href="./"><img src="favicon.svg" alt="" width="30" height="30"><span>Cognitive biases</span></a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -48,6 +48,7 @@ function page({ at, view, title, description, social, body, data }) {
 <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-narrow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c")}</script>
 </head>
@@ -56,8 +57,9 @@ function page({ at, view, title, description, social, body, data }) {
   ${view === "home" ? `<h1 class="brand">${brand}</h1>` : `<div class="brand">${brand}</div>`}
   <nav>
     <a href="./" data-nav="home"${nav("home")}>Wheel</a>
-    <a href="situation/" data-nav="situation"${nav("situation")}>Describe a situation</a>
+    <a href="situation/" data-nav="situation"${nav("situation")}><span class="long">Describe a situation</span><span class="short" aria-hidden="true">Situation</span></a>
   </nav>
+  <button id="find" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 </header>
 <main>
   <section id="stage" aria-label="Wheel of biases">

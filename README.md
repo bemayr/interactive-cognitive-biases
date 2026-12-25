@@ -4,7 +4,7 @@ https://bemayr.github.io/interactive-cognitive-biases/
 
 All 188 biases of the Cognitive Bias Codex on one wheel, with a short explanation and an everyday example for each, and small experiments for some.
 
-- **The wheel** opens up around the pointer. On a phone it becomes a dial you spin. It can be arranged by why a bias happens, by where you meet it, or alphabetically.
+- **The wheel** opens up around the pointer. On a phone it becomes a dial you spin, with the whole wheel in small above it to show where you are. It can be arranged by why a bias happens, by where you meet it, or alphabetically.
 - **Describe a situation** and it suggests the biases that may have been at work, with reasons, and lights them on the wheel.
 
 ## Running it
