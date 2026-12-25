@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cognitive biases</title>
+<meta name="description" content="188 cognitive biases on one wheel, with examples, small experiments, and a way to look up the ones in a situation of your own.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke-width='6'%3E%3Cpath d='M16 4a12 12 0 0 1 12 12' stroke='%232b4fd8'/%3E%3Cpath d='M28 16a12 12 0 0 1-12 12' stroke='%23a3297a'/%3E%3Cpath d='M16 28A12 12 0 0 1 4 16' stroke='%23c73e0a'/%3E%3Cpath d='M4 16A12 12 0 0 1 16 4' stroke='%231c774b'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<header>
+  <a class="brand" href="#/">Cognitive biases</a>
+  <nav>
+    <a href="#/" data-nav="home">Wheel</a>
+    <a href="#/situation" data-nav="situation">Describe a situation</a>
+  </nav>
+</header>
+<main>
+  <section id="stage" aria-label="Wheel of biases">
+    <svg id="wheel" tabindex="0" role="application" aria-label="Wheel of 188 biases. Use the arrow keys to move and Enter to open."></svg>
+    <div id="hub" aria-live="polite"></div>
+  </section>
+  <section id="panel"></section>
+</main>
+<script src="data/biases.js"></script>
+<script src="data/situations.js"></script>
+<script src="demos.js"></script>
+<script src="wheel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

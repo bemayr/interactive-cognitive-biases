@@ -1,0 +1,203 @@
+(() => {
+  /* ---------- data ---------- */
+  const PLACES = { m: "Shopping and money", w: "Work and decisions", p: "Judging other people", s: "Judging yourself", b: "News, numbers and beliefs", r: "Remembering" };
+  const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const sections = [], biases = [], byId = new Map(), byName = new Map();
+  for (const line of window.BIAS_TEXT.trim().split("\n")) {
+    if (line.startsWith("# ")) {
+      const [id, title] = line.slice(2).split(" | ");
+      sections.push({ id, title, groups: [] });
+    } else if (line.startsWith("> ")) {
+      sections.at(-1).groups.push({ text: line.slice(2), items: [] });
+    } else {
+      const [name, wiki, place, what, example] = line.split("|");
+      const group = sections.at(-1).groups.at(-1);
+      let id = slug(name);
+      if (byId.has(id)) id += "-in-memory";
+      const b = { id, name, place, what, example, sec: sections.at(-1).id, group, demo: window.DEMOS[name],
+        wiki: "https://en.wikipedia.org/wiki/" + (wiki || name.replace(/ /g, "_")).replace(/\?/g, "%3F") };
+      group.items.push(b); biases.push(b); byId.set(id, b);
+      if (!byName.has(name)) byName.set(name, b);
+    }
+  }
+  const related = (b) => {
+    const out = new Set();
+    for (const set of window.BIAS_LINKS) { const names = set.split(", "); if (names.includes(b.name)) names.forEach((n) => out.add(byName.get(n))); }
+    for (const o of out) if (o.name === b.name) out.delete(o);
+    return [...out];
+  };
+
+  const ARRANGE = {
+    why: ["Why it happens", () => sections.map((s) => ({ title: s.title, sec: s.id, groups: s.groups.map((g) => g.items.map((b) => b.id)) }))],
+    where: ["Where you meet it", () => Object.entries(PLACES).map(([k, title]) => ({ title, groups: [biases.filter((b) => b.place === k).map((b) => b.id)] }))],
+    az: ["A to Z", () => {
+      const letters = new Map();
+      [...biases].sort((a, b) => a.name.localeCompare(b.name)).forEach((b) => { const l = b.name[0]; letters.set(l, [...(letters.get(l) || []), b.id]); });
+      return [...letters].map(([title, ids]) => ({ title, groups: [ids] }));
+    }],
+  };
+
+  /* ---------- wheel ---------- */
+  const $ = (q) => document.querySelector(q);
+  const hub = $("#hub"), panel = $("#panel");
+  let arrangement = "why", view = "home", hubRest = null, query = "";
+  const open = (b) => { location.hash = "#/" + b.id; };
+  const showHub = (b) => {
+    if (b) {
+      hub.dataset.sec = b.sec;
+      hub.replaceChildren(h("strong", {}, b.name), h("span", {}, b.what), h("a", { className: "open", href: "#/" + b.id }, b.demo ? "Example and experiment" : "Example and more"));
+    } else {
+      delete hub.dataset.sec;
+      hub.replaceChildren(...(hubRest || [h("strong", {}, "188 shortcuts your mind takes"), h("span", {}, "Move around the wheel to see them.")]));
+    }
+  };
+  const wheel = window.createWheel($("#wheel"), biases, { onFocus: showHub, onOpen: open });
+  wheel.onLayout = ({ dial, cx, cy, hub: r, u }) => {
+    if (dial) return;
+    Object.assign(hub.style, { left: cx + "px", top: cy + "px", width: r * 1.66 + "px", height: r * 1.5 + "px", fontSize: Math.max(11.5, 17 * u) + "px" });
+  };
+  const arrange = (key, instant) => { arrangement = key; wheel.arrange(ARRANGE[key][1](), instant); };
+  const rest = (...nodes) => { hubRest = nodes.length ? nodes : null; showHub(null); };
+
+  const biasLink = (b, extra) => h("li", { "data-sec": b.sec }, h("a", { href: "#/" + b.id }, b.name), extra ? h("div", {}, extra) : null);
+  const names = (list) => h("p", { className: "names" }, ...list.map((b) => h("a", { href: "#/" + b.id }, b.name)));
+
+  /* ---------- home ---------- */
+  function home() {
+    const search = h("input", { type: "search", placeholder: "Search", value: query, "aria-label": "Search the biases", autocomplete: "off" });
+    const results = h("div", {});
+    const more = h("div", { className: "stack" },
+      h("p", {}, "Every bias here solves a problem. There's too much to take in, too little of it makes sense, we have to act anyway, and we can't remember it all. So the mind takes shortcuts, and sometimes they lead somewhere silly."),
+      h("h2", { className: "gap" }, "Arrange the wheel by"),
+      h("div", { className: "tabs" }, ...Object.entries(ARRANGE).map(([k, [label]]) =>
+        h("button", { type: "button", className: "link", "aria-pressed": String(k === arrangement), onclick: (e) => {
+          e.currentTarget.parentNode.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
+          arrange(k);
+          if (matchMedia("(max-width: 819px)").matches) scrollTo({ top: 0, behavior: "smooth" });
+        } }, label))),
+      h("h2", { className: "gap" }, "Catch yourself"),
+      h("p", {}, "The hollow dots have a small experiment to go with them. A few to start with:"),
+      names(["Anchoring", "Confirmation bias", "Survivorship bias", "False memory", "Overconfidence effect", "Clustering illusion", "Framing effect"].map((n) => byName.get(n))),
+      h("p", { className: "soft small gap" }, "After the ", h("a", { href: "https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg" }, "Cognitive Bias Codex"), " by John Manoogian III, with categories by Buster Benson, based on Wikipedia's list."));
+    const update = () => {
+      query = search.value;
+      const q = query.trim().toLowerCase();
+      more.hidden = !!q;
+      if (!q) { results.replaceChildren(); wheel.light(null); return; }
+      const inName = biases.filter((b) => b.name.toLowerCase().includes(q));
+      const found = [...inName, ...biases.filter((b) => !inName.includes(b) && (b.what + " " + b.example).toLowerCase().includes(q))];
+      wheel.light(new Set(found.map((b) => b.id)));
+      results.replaceChildren(found.length ? h("ul", { className: "list" }, ...found.map((b) => biasLink(b, b.what))) : h("p", {}, "Nothing with that word. Try a simpler one, or ", h("a", { href: "#/situation" }, "describe the situation"), " instead."));
+    };
+    search.oninput = update;
+    panel.replaceChildren(h("div", { className: "stack" }, search, results, more));
+    rest(); update();
+  }
+
+  /* ---------- one bias ---------- */
+  function detail(b, from) {
+    const near = related(b), order = wheel.order(), i = order.indexOf(b);
+    const step = (d, label) => h("a", { href: "#/" + order[(i + d + order.length) % order.length].id }, label);
+    const demo = b.demo && h("div", { className: "demo" });
+    if (demo) b.demo(demo);
+    const why = b.group.text;
+    panel.replaceChildren(h("article", { className: "stack", "data-sec": b.sec },
+      from === "situation" ? h("a", { href: "#/situation" }, "Back to your situation") : h("a", { className: "back", href: "#/" }, "Back to the wheel"),
+      h("h1", { className: "c" }, b.name),
+      h("p", { className: "lead" }, b.what),
+      h("p", {}, b.example),
+      demo,
+      h("h2", { className: "gap" }, "Why we do it"),
+      h("p", {}, why + "."),
+      h("h2", { className: "gap" }, "Close relatives"),
+      names(near),
+      h("p", { className: "gap" }, h("a", { href: b.wiki }, "Read more on Wikipedia")),
+      h("p", { className: "names" }, step(-1, "Previous"), step(1, "Next"))));
+  }
+
+  /* ---------- a situation ---------- */
+  const story = { text: "", on: new Map(), touched: new Map() };
+  const read = () => {
+    story.on = new Map();
+    window.OBSERVATIONS.forEach((o, i) => {
+      const m = story.text.match(o.match);
+      if (story.touched.has(i) ? story.touched.get(i) : m) story.on.set(i, m ? m[0].trim() : "");
+    });
+  };
+  const suspects = () => {
+    const score = new Map();
+    for (const i of story.on.keys()) Object.entries(window.OBSERVATIONS[i].why).forEach(([name, reason], n) => {
+      const e = score.get(name) || { b: byName.get(name), points: 0, reasons: [] };
+      e.points += 1 - n * 0.15; e.reasons.push([n, reason]);
+      score.set(name, e);
+    });
+    for (const e of score.values()) e.reasons = e.reasons.sort((a, b) => a[0] - b[0]).map((r) => r[1]);
+    return [...score.values()].sort((a, b) => b.points - a.points);
+  };
+  function situation() {
+    const box = h("textarea", { rows: 6, id: "story", value: story.text, placeholder: "We hired him after ten minutes, because…" });
+    const seen = h("div", { className: "stack" }), out = h("div", { className: "stack" });
+    let all = false, expanded = false;
+
+    const check = (i) => {
+      const o = window.OBSERVATIONS[i], quote = story.on.get(i);
+      return h("label", {}, h("input", { type: "checkbox", checked: story.on.has(i), onchange: (e) => {
+        story.touched.set(i, e.currentTarget.checked); read(); draw();
+        (panel.querySelector(`[data-i="${i}"] input`) || box).focus({ preventScroll: true });
+      } }), h("span", { }, o.text, quote ? h("q", { style: "margin-left:.4em" }, quote) : null));
+    };
+    const item = (i) => { const el = check(i); el.dataset.i = i; return el; };
+    const draw = () => {
+      const top = suspects(), idx = window.OBSERVATIONS.map((_, i) => i);
+      const on = idx.filter((i) => story.on.has(i)), off = idx.filter((i) => !story.on.has(i));
+      const wrote = story.text.trim().length > 0;
+      const others = h("details", { className: "checks", open: expanded || (wrote && !on.length) },
+        h("summary", { onclick: (e) => { expanded = !e.currentTarget.parentNode.open; } }, on.length ? "Did anything else happen?" : wrote ? "Nothing recognised yet. Tick what fits:" : "Or tick what happened"), ...off.map(item));
+      seen.replaceChildren(...(on.length ? [h("h2", { className: "gap" }, "What seems to have happened"), h("div", { className: "checks" }, ...on.map(item))] : []), others);
+      const shown = all ? top : top.slice(0, 6);
+      out.replaceChildren(...(top.length ? [
+        h("h2", { className: "gap" }, "Biases that may have been at work"),
+        h("ul", { className: "list" }, ...shown.map((x) => biasLink(x.b, x.reasons.slice(0, 2).join(" ")))),
+        top.length > shown.length ? h("button", { type: "button", className: "link", onclick: () => { all = true; draw(); } }, `Show ${top.length - shown.length} more`) : null,
+        h("p", { className: "soft small gap" }, "These are suggestions from the words you used and the boxes you ticked. Your text stays in this tab."),
+      ].filter(Boolean) : []));
+      wheel.light(top.length ? new Set(top.map((x) => x.b.id)) : null);
+      rest(...(top.length ? [h("strong", {}, top.length === 1 ? "1 suspect" : `${top.length} suspects`), h("span", {}, "They're lit on the wheel.")] : [h("strong", {}, "What happened?"), h("span", {}, "Tell it in your own words.")]));
+    };
+    const set = (text) => { story.text = box.value = text; story.touched.clear(); all = false; read(); draw(); };
+    let timer;
+    box.oninput = () => { clearTimeout(timer); timer = setTimeout(() => { story.text = box.value; read(); draw(); }, 250); };
+    panel.replaceChildren(h("div", { className: "stack" },
+      h("h1", {}, h("label", { htmlFor: "story" }, "What happened?")),
+      h("p", {}, "Describe a decision, an argument or a mistake in a few sentences."),
+      box,
+      h("p", { className: "names" }, "Or take one of these: ", h("br"), ...window.EXAMPLES.map((x) => h("button", { type: "button", className: "link", style: "margin-right:18px", onclick: () => set(x.text) }, x.name))),
+      out, seen));
+    read(); draw();
+  }
+
+  /* ---------- routes ---------- */
+  let last = null;
+  function route() {
+    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    const b = byId.get(id);
+    const from = view === "situation" || (view === "bias" && last === "situation") ? "situation" : "home";
+    view = b ? "bias" : id === "situation" ? "situation" : "home";
+    last = view === "bias" ? from : null;
+    document.body.dataset.view = view;
+    document.title = b ? b.name : view === "situation" ? "Describe a situation" : "Cognitive biases";
+    document.querySelectorAll("[data-nav]").forEach((a) => {
+      if (a.dataset.nav === (b ? from : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    if (b) {
+      if (from !== "situation") wheel.light(null);
+      wheel.select(id); detail(b, from);
+    } else { wheel.select(null); view === "situation" ? situation() : home(); }
+    panel.scrollTop = 0;
+    if (matchMedia("(max-width: 819px)").matches) scrollTo(0, 0);
+  }
+  arrange("why", true);
+  wheel.measure();
+  addEventListener("hashchange", route);
+  route();
+})();
