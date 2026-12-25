@@ -28,11 +28,30 @@
   const $ = (q) => document.querySelector(q);
   const hub = $("#hub"), panel = $("#panel");
   let arrangement = "why", view = "home", hubRest = null, query = "";
-  const open = (b) => go(b.id);
+  const narrow = matchMedia("(max-width: 819px)");
+  const open = (b) => { if (live) live.el.scrollIntoView({ behavior: "smooth" }); else go(b.id); };
+  /* On a phone, the entry under the dial follows the dial. The rest of it waits until the dial has settled. */
+  let live = null, settle = 0;
+  const follow = (b) => {
+    if (!b || live.b === b) return;
+    live.b = b;
+    live.el.dataset.sec = b.sec;
+    live.head.replaceChildren(...entryHead(b));
+    live.rest.style.visibility = "hidden";
+    clearTimeout(settle);
+    const mine = live;
+    settle = setTimeout(() => {
+      if (live !== mine) return;
+      live.rest.replaceChildren(...entryRest(b));
+      live.rest.style.visibility = "";
+      if (view === "bias" && here() !== b.id) { history.replaceState(null, "", to(b.id)); document.title = b.title; wheel.select(b.id); }
+    }, 200);
+  };
   const showHub = (b) => {
+    if (live) return follow(b);
     if (b) {
       hub.dataset.sec = b.sec;
-      hub.replaceChildren(h("strong", {}, b.name), h("span", {}, b.what), h("a", { className: "open", href: to(b.id) }, b.demo ? "Example and experiment" : "Example and more"));
+      hub.replaceChildren(h("strong", {}, b.name), h("span", {}, b.what));
     } else {
       delete hub.dataset.sec;
       hub.replaceChildren(...(hubRest || [h("strong", {}, "188 shortcuts your mind takes"), h("span", {}, "Move around the wheel to see them.")]));
@@ -52,15 +71,15 @@
   /* ---------- home ---------- */
   function home() {
     const search = h("input", { type: "search", placeholder: "Search", value: query, "aria-label": "Search the biases", autocomplete: "off" });
-    const results = h("div", {});
-    const more = h("div", { className: "stack" },
+    const results = h("div", { className: "results" });
+    const more = h("div", { className: "stack more" },
       h("p", {}, "Every bias here solves a problem. There's too much to take in, too little of it makes sense, we have to act anyway, and we can't remember it all. So the mind takes shortcuts, and sometimes they lead somewhere silly."),
       h("h2", { className: "gap" }, "Arrange the wheel by"),
       h("div", { className: "tabs" }, ...Object.entries(ARRANGE).map(([k, [label]]) =>
         h("button", { type: "button", className: "link", "aria-pressed": String(k === arrangement), onclick: (e) => {
           e.currentTarget.parentNode.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === e.currentTarget)));
           arrange(k);
-          if (matchMedia("(max-width: 819px)").matches) scrollTo({ top: 0, behavior: "smooth" });
+          if (narrow.matches) scrollTo({ top: 0, behavior: "smooth" });
         } }, label))),
       h("h2", { className: "gap" }, "Catch yourself"),
       h("p", {}, "The hollow dots have a small experiment to go with them. A few to start with:"),
@@ -72,6 +91,7 @@
       query = search.value;
       const q = query.trim().toLowerCase();
       more.hidden = !!q;
+      document.body.classList.toggle("searching", !!q);
       if (!q) { results.replaceChildren(); wheel.light(null); return; }
       const inName = biases.filter((b) => b.name.toLowerCase().includes(q));
       const found = [...inName, ...biases.filter((b) => !inName.includes(b) && (b.what + " " + b.example).toLowerCase().includes(q))];
@@ -79,30 +99,38 @@
       results.replaceChildren(found.length ? h("ul", { className: "list" }, ...found.map((b) => biasLink(b, b.what))) : h("p", {}, "Nothing with that word. Try a simpler one, or ", h("a", { href: to("situation") }, "describe the situation"), " instead."));
     };
     search.oninput = update;
-    panel.replaceChildren(h("div", { className: "stack" }, search, results, more));
-    rest(); update();
+    live = null;
+    if (narrow.matches) {
+      const head = h("div", { className: "stack", "aria-live": "polite" }), tail = h("div", { className: "stack" });
+      live = { b: null, head, rest: tail, el: h("article", { className: "stack entry" }, head, tail) };
+    }
+    panel.replaceChildren(h("div", { className: "stack" }, h("div", { className: "find" }, search), results, live?.el, more));
+    if (!live) rest();
+    update();
   }
 
   /* ---------- one bias ---------- */
-  function detail(b, from) {
-    const near = related(b), suspect = signs(b), order = wheel.order(), i = order.indexOf(b);
-    const step = (d, label) => h("a", { href: to(order[(i + d + order.length) % order.length].id) }, label);
-    const demo = b.demo && h("div", { className: "demo" });
+  const entryHead = (b) => [h(live ? "h2" : "h1", { className: "c" }, b.name), h("p", { className: "lead" }, b.what), h("p", {}, b.example)];
+  function entryRest(b) {
+    const suspect = signs(b), demo = b.demo && h("div", { className: "demo" });
     if (demo) b.demo(demo);
-    const why = b.group.text;
-    panel.replaceChildren(h("article", { className: "stack", "data-sec": b.sec },
-      from === "situation" ? h("a", { href: to("situation") }, "Back to your situation") : h("a", { className: "back", href: to("") }, "Back to the wheel"),
-      h("h1", { className: "c" }, b.name),
-      h("p", { className: "lead" }, b.what),
-      h("p", {}, b.example),
+    return [
       demo,
-      suspect.length ? h("h2", { className: "gap" }, "When to suspect it") : null,
-      suspect.length ? h("ul", { className: "list tight" }, ...suspect.map((x) => h("li", {}, h("strong", {}, x.text + "."), " ", x.reason))) : null,
+      suspect.length && h("h2", { className: "gap" }, "When to suspect it"),
+      suspect.length && h("ul", { className: "list tight" }, ...suspect.map((x) => h("li", {}, h("strong", {}, x.text + "."), " ", x.reason))),
       h("h2", { className: "gap" }, "Why we do it"),
-      h("p", {}, why + "."),
+      h("p", {}, b.group.text + "."),
       h("h2", { className: "gap" }, "Close relatives"),
-      names(near),
+      names(related(b)),
       h("p", { className: "gap" }, h("a", { href: b.wiki }, "Read more on Wikipedia")),
+    ].filter(Boolean);
+  }
+  function detail(b, from) {
+    const order = wheel.order(), i = order.indexOf(b);
+    const step = (d, label) => h("a", { href: to(order[(i + d + order.length) % order.length].id) }, label);
+    panel.replaceChildren(h("article", { className: "stack", "data-sec": b.sec },
+      from === "situation" ? h("a", { href: to("situation") }, "Back to your situation") : null,
+      ...entryHead(b), ...entryRest(b),
       h("p", { className: "names" }, step(-1, "Previous"), step(1, "Next"))));
   }
 
@@ -176,22 +204,30 @@
     const from = view === "situation" || (view === "bias" && last === "situation") ? "situation" : "home";
     view = b ? "bias" : id === "situation" ? "situation" : "home";
     last = view === "bias" ? from : null;
+    const dial = narrow.matches && view !== "situation" && from !== "situation" || narrow.matches && view === "home";
     document.body.dataset.view = view;
+    document.body.classList.toggle("dial", dial);
+    document.body.classList.remove("searching");
+    live = null;
     document.title = b ? b.title : TITLES[view];
     document.querySelectorAll("[data-nav]").forEach((a) => {
       if (a.dataset.nav === (b ? from : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    if (b) {
+    if (b && dial) { query = ""; home(); wheel.select(id); follow(b); }
+    else if (b) {
       if (from !== "situation") wheel.light(null);
       wheel.select(id); detail(b, from);
-    } else { wheel.select(null); view === "situation" ? situation() : home(); }
+    } else if (view === "situation") { wheel.select(null); situation(); }
+    else { home(); wheel.select(null); }
     panel.scrollTop = 0;
-    if (matchMedia("(max-width: 819px)").matches) scrollTo(0, 0);
+    if (narrow.matches) scrollTo(0, 0);
   }
   arrange("why", true);
   wheel.measure();
   document.querySelectorAll("header a").forEach((a) => { a.href = to(a.dataset.nav === "situation" ? "situation" : ""); });
+  history.scrollRestoration = "manual"; // the page is rebuilt on every step, so old positions mean nothing
   addEventListener("hashchange", route);
+  narrow.addEventListener("change", route);
   if (!local) {
     addEventListener("popstate", route);
     document.addEventListener("click", (e) => {

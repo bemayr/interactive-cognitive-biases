@@ -55,12 +55,11 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 
 #hub { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; justify-content: center; text-align: center; pointer-events: none; font-size: 14px; line-height: 1.4; }
 #hub strong { display: block; font-size: 1.4em; line-height: 1.15; margin-bottom: .35em; color: var(--c, var(--ink)); text-wrap: balance; }
-#hub .open { display: none; }
 
 h1, h2, h3 { line-height: 1.1; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(30px, 2.7vw, 40px); font-weight: 700; letter-spacing: -.015em; }
 h2 { font-size: 20px; line-height: 1.25; }
-h1.c { color: var(--c); }
+.c { color: var(--c); }
 .stack > * + * { margin-top: 16px; }
 .stack > .gap { margin-top: 40px; }
 .soft { color: var(--soft); }
@@ -142,7 +141,6 @@ output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numer
 .plane path.chosen { fill: var(--info); }
 .plane path:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2; }
 .plane circle { fill: var(--fast); pointer-events: none; }
-.back { display: none; }
 
 @media (max-width: 819px) {
   body { height: auto; min-height: 100dvh; }
@@ -150,14 +148,21 @@ output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numer
   .brand { font-size: 17px; }
   nav { gap: 18px; font-size: 15px; padding: 0; }
   main { display: block; }
-  #stage { height: calc(100dvh - 50px); max-height: 760px; overflow: hidden; }
-  #wheel { top: 0; height: calc(100% - 190px); touch-action: none; cursor: grab; }
-  #hub { transform: none; left: 0 !important; top: auto !important; bottom: 0; width: 100% !important; height: 190px !important; padding: 12px 20px 0; text-align: left; justify-content: flex-start; font-size: 16px; pointer-events: auto; background: var(--bg); }
-  #hub strong { font-size: 24px; }
-  #hub .open { display: inline-block; margin-top: 8px; }
+  #stage { display: none; height: 46dvh; min-height: 290px; max-height: 460px; }
+  #wheel { top: 0; height: 100%; touch-action: none; cursor: grab; }
+  #hub { display: none; }
   #panel { overflow: visible; padding: 24px 20px 48px; }
-  body:not([data-view=home]) #stage { display: none; }
-  .back { display: inline-block; }
+  .dial main { display: flex; flex-direction: column; }
+  .dial #stage { display: block; flex: none; }
+  .dial.searching #stage, .searching .entry { display: none; }
+  .dial #panel, .dial #panel > .stack { display: contents; }
+  .dial .find { order: -1; padding: 8px 20px 4px; }
+  .dial .results, .dial .entry, .dial .more { margin: 0; padding: 16px 20px 0; }
+  .dial .more { padding: 56px 20px 48px; }
+  .dial .more[hidden] { display: none; }
+  .entry { scroll-margin-top: 8px; }
+  .entry .stack + .stack { min-height: 40dvh; }
+  .c { font-size: 32px; line-height: 1.1; letter-spacing: -.015em; }
   h1:not(.brand) { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

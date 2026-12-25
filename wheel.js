@@ -293,7 +293,7 @@
 
     const api = {
       arrange,
-      select(id) { selected = byId.get(id) || null; hover = null; kick(); if (dial) spinTo(selected, true); else refocus(); onFocus(selected?.b || null); },
+      select(id) { selected = byId.get(id) || null; if (!dial) hover = null; kick(); if (dial) spinTo(selected, true); else refocus(); onFocus((selected || (dial && hover))?.b || null); },
       light(ids) {
         lit = !!ids;
         leaves.forEach((l) => { l.hit = lit && ids.has(l.b.id); });

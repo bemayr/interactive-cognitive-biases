@@ -122,7 +122,6 @@ for (const b of biases) {
         { "@type": "ListItem", position: 2, name: b.name, item: link }] },
     ],
     body: `<article class="stack" data-sec="${b.sec}">
-<a class="back" href="./">Back to the wheel</a>
 <h1 class="c">${e(b.name)}</h1>
 <p class="lead">${e(b.what)}</p>
 <p>${e(b.example)}</p>
