@@ -34,7 +34,8 @@ button { cursor: pointer; }
 header { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 480px); align-items: baseline; padding: 20px 0 12px 32px; position: relative; z-index: 2; pointer-events: none; }
 header a { pointer-events: auto; }
 .brand { justify-self: start; }
-.brand { font-weight: 700; font-size: 20px; text-decoration: none; }
+.brand { font-weight: 700; font-size: 20px; }
+.brand a { text-decoration: none; }
 nav { display: flex; gap: 24px; padding-left: 24px; }
 nav a { text-decoration: none; color: var(--soft); padding: 4px 0; }
 nav a:hover { color: var(--ink); }
@@ -64,6 +65,9 @@ h1.c { color: var(--c); }
 .stack > .gap { margin-top: 40px; }
 .soft { color: var(--soft); }
 .small { font-size: 14px; }
+.all h2 { margin-top: 28px; }
+.all h3 { font-size: 17px; font-weight: 400; line-height: 1.4; color: var(--soft); margin: 14px 0 2px; }
+h1.brand { margin: 0; letter-spacing: 0; line-height: 1.5; }
 .names a { display: inline-block; margin-right: 18px; padding: 3px 0; }
 
 input[type=search], input[type=text], input[type=number], textarea {
@@ -154,6 +158,6 @@ output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numer
   #panel { overflow: visible; padding: 24px 20px 48px; }
   body:not([data-view=home]) #stage { display: none; }
   .back { display: inline-block; }
-  h1 { font-size: 32px; }
+  h1:not(.brand) { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,31 +1,18 @@
 (() => {
   /* ---------- data ---------- */
-  const PLACES = { m: "Shopping and money", w: "Work and decisions", p: "Judging other people", s: "Judging yourself", b: "News, numbers and beliefs", r: "Remembering" };
-  const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const sections = [], biases = [], byId = new Map(), byName = new Map();
-  for (const line of window.BIAS_TEXT.trim().split("\n")) {
-    if (line.startsWith("# ")) {
-      const [id, title] = line.slice(2).split(" | ");
-      sections.push({ id, title, groups: [] });
-    } else if (line.startsWith("> ")) {
-      sections.at(-1).groups.push({ text: line.slice(2), items: [] });
-    } else {
-      const [name, wiki, place, what, example] = line.split("|");
-      const group = sections.at(-1).groups.at(-1);
-      let id = slug(name);
-      if (byId.has(id)) id += "-in-memory";
-      const b = { id, name, place, what, example, sec: sections.at(-1).id, group, demo: window.DEMOS[name],
-        wiki: "https://en.wikipedia.org/wiki/" + (wiki || name.replace(/ /g, "_")).replace(/\?/g, "%3F") };
-      group.items.push(b); biases.push(b); byId.set(id, b);
-      if (!byName.has(name)) byName.set(name, b);
-    }
-  }
-  const related = (b) => {
-    const out = new Set();
-    for (const set of window.BIAS_LINKS) { const names = set.split(", "); if (names.includes(b.name)) names.forEach((n) => out.add(byName.get(n))); }
-    for (const o of out) if (o.name === b.name) out.delete(o);
-    return [...out];
+  const { PLACES, sections, biases, byId, byName, related, signs, TITLES } = window.CATALOG;
+  for (const b of biases) b.demo = window.DEMOS[b.name];
+
+  /* Every bias has its own address and its own page (see build.js). Opened as a local file, it's all one page. */
+  const ROOT = new URL(".", document.currentScript.src).href;
+  const local = location.protocol === "file:";
+  const to = (id) => (local ? location.href.split("#")[0] + "#/" + id : ROOT + (byId.has(id) ? `bias/${id}/` : id ? id + "/" : ""));
+  const here = () => {
+    const hash = location.hash.match(/^#\/(.*)$/);
+    if (hash) return decodeURIComponent(hash[1]);
+    return local ? "" : location.href.split(/[?#]/)[0].slice(ROOT.length).replace(/^bias\//, "").replace(/(index\.html|\/)+$/, "");
   };
+  const go = (id) => { if (local) location.hash = "#/" + id; else { history.pushState(null, "", to(id)); route(); } };
 
   const ARRANGE = {
     why: ["Why it happens", () => sections.map((s) => ({ title: s.title, sec: s.id, groups: s.groups.map((g) => g.items.map((b) => b.id)) }))],
@@ -41,11 +28,11 @@
   const $ = (q) => document.querySelector(q);
   const hub = $("#hub"), panel = $("#panel");
   let arrangement = "why", view = "home", hubRest = null, query = "";
-  const open = (b) => { location.hash = "#/" + b.id; };
+  const open = (b) => go(b.id);
   const showHub = (b) => {
     if (b) {
       hub.dataset.sec = b.sec;
-      hub.replaceChildren(h("strong", {}, b.name), h("span", {}, b.what), h("a", { className: "open", href: "#/" + b.id }, b.demo ? "Example and experiment" : "Example and more"));
+      hub.replaceChildren(h("strong", {}, b.name), h("span", {}, b.what), h("a", { className: "open", href: to(b.id) }, b.demo ? "Example and experiment" : "Example and more"));
     } else {
       delete hub.dataset.sec;
       hub.replaceChildren(...(hubRest || [h("strong", {}, "188 shortcuts your mind takes"), h("span", {}, "Move around the wheel to see them.")]));
@@ -59,8 +46,8 @@
   const arrange = (key, instant) => { arrangement = key; wheel.arrange(ARRANGE[key][1](), instant); };
   const rest = (...nodes) => { hubRest = nodes.length ? nodes : null; showHub(null); };
 
-  const biasLink = (b, extra) => h("li", { "data-sec": b.sec }, h("a", { href: "#/" + b.id }, b.name), extra ? h("div", {}, extra) : null);
-  const names = (list) => h("p", { className: "names" }, ...list.map((b) => h("a", { href: "#/" + b.id }, b.name)));
+  const biasLink = (b, extra) => h("li", { "data-sec": b.sec }, h("a", { href: to(b.id) }, b.name), extra ? h("div", {}, extra) : null);
+  const names = (list) => h("p", { className: "names" }, ...list.map((b) => h("a", { href: to(b.id) }, b.name)));
 
   /* ---------- home ---------- */
   function home() {
@@ -78,6 +65,8 @@
       h("h2", { className: "gap" }, "Catch yourself"),
       h("p", {}, "The hollow dots have a small experiment to go with them. A few to start with:"),
       names(["Anchoring", "Confirmation bias", "Survivorship bias", "False memory", "Overconfidence effect", "Clustering illusion", "Framing effect"].map((n) => byName.get(n))),
+      h("details", { className: "gap all" }, h("summary", {}, "All 188 as a list"),
+        ...sections.flatMap((x) => [h("h2", {}, x.title), ...x.groups.flatMap((g) => [h("h3", {}, g.text), names(g.items)])])),
       h("p", { className: "soft small gap" }, "After the ", h("a", { href: "https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg" }, "Cognitive Bias Codex"), " by John Manoogian III, with categories by Buster Benson, based on Wikipedia's list. Shared under ", h("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/" }, "CC BY-SA 4.0"), "."));
     const update = () => {
       query = search.value;
@@ -87,7 +76,7 @@
       const inName = biases.filter((b) => b.name.toLowerCase().includes(q));
       const found = [...inName, ...biases.filter((b) => !inName.includes(b) && (b.what + " " + b.example).toLowerCase().includes(q))];
       wheel.light(new Set(found.map((b) => b.id)));
-      results.replaceChildren(found.length ? h("ul", { className: "list" }, ...found.map((b) => biasLink(b, b.what))) : h("p", {}, "Nothing with that word. Try a simpler one, or ", h("a", { href: "#/situation" }, "describe the situation"), " instead."));
+      results.replaceChildren(found.length ? h("ul", { className: "list" }, ...found.map((b) => biasLink(b, b.what))) : h("p", {}, "Nothing with that word. Try a simpler one, or ", h("a", { href: to("situation") }, "describe the situation"), " instead."));
     };
     search.oninput = update;
     panel.replaceChildren(h("div", { className: "stack" }, search, results, more));
@@ -96,17 +85,19 @@
 
   /* ---------- one bias ---------- */
   function detail(b, from) {
-    const near = related(b), order = wheel.order(), i = order.indexOf(b);
-    const step = (d, label) => h("a", { href: "#/" + order[(i + d + order.length) % order.length].id }, label);
+    const near = related(b), suspect = signs(b), order = wheel.order(), i = order.indexOf(b);
+    const step = (d, label) => h("a", { href: to(order[(i + d + order.length) % order.length].id) }, label);
     const demo = b.demo && h("div", { className: "demo" });
     if (demo) b.demo(demo);
     const why = b.group.text;
     panel.replaceChildren(h("article", { className: "stack", "data-sec": b.sec },
-      from === "situation" ? h("a", { href: "#/situation" }, "Back to your situation") : h("a", { className: "back", href: "#/" }, "Back to the wheel"),
+      from === "situation" ? h("a", { href: to("situation") }, "Back to your situation") : h("a", { className: "back", href: to("") }, "Back to the wheel"),
       h("h1", { className: "c" }, b.name),
       h("p", { className: "lead" }, b.what),
       h("p", {}, b.example),
       demo,
+      suspect.length ? h("h2", { className: "gap" }, "When to suspect it") : null,
+      suspect.length ? h("ul", { className: "list tight" }, ...suspect.map((x) => h("li", {}, h("strong", {}, x.text + "."), " ", x.reason))) : null,
       h("h2", { className: "gap" }, "Why we do it"),
       h("p", {}, why + "."),
       h("h2", { className: "gap" }, "Close relatives"),
@@ -179,13 +170,14 @@
   /* ---------- routes ---------- */
   let last = null;
   function route() {
-    const id = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+    const id = here();
+    if (!local && location.hash.startsWith("#/")) history.replaceState(null, "", to(id));
     const b = byId.get(id);
     const from = view === "situation" || (view === "bias" && last === "situation") ? "situation" : "home";
     view = b ? "bias" : id === "situation" ? "situation" : "home";
     last = view === "bias" ? from : null;
     document.body.dataset.view = view;
-    document.title = b ? b.name : view === "situation" ? "Describe a situation" : "Cognitive biases";
+    document.title = b ? b.title : TITLES[view];
     document.querySelectorAll("[data-nav]").forEach((a) => {
       if (a.dataset.nav === (b ? from : view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
@@ -198,6 +190,17 @@
   }
   arrange("why", true);
   wheel.measure();
+  document.querySelectorAll("header a").forEach((a) => { a.href = to(a.dataset.nav === "situation" ? "situation" : ""); });
   addEventListener("hashchange", route);
+  if (!local) {
+    addEventListener("popstate", route);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest?.("a[href]");
+      if (!a || !a.href.startsWith(ROOT) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (a.href !== location.href) history.pushState(null, "", a.href);
+      route();
+    });
+  }
   route();
 })();

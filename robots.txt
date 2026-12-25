@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bemayr.github.io/interactive-cognitive-biases/sitemap.xml

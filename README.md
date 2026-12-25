@@ -9,9 +9,15 @@ All 188 biases of the Cognitive Bias Codex on one wheel, with a short explanatio
 
 ## Running it
 
-There's no build step and there are no dependencies. Open `index.html`, or serve the folder:
+There are no dependencies. Open `index.html`, or serve the folder:
 
     python3 -m http.server 4188
+
+After changing anything in `data/`, or the address of the site at the top of `build.js`, run
+
+    node build.js
+
+It writes `index.html`, a page for each bias in `bias/`, `situation/`, the sitemap and `llms.txt`. Don't edit those by hand.
 
 ## How a situation is matched
 
@@ -25,6 +31,7 @@ There's no build step and there are no dependencies. Open `index.html`, or serve
 | `data/situations.js` | observations and example situations |
 | `demos.js` | the experiments |
 | `wheel.js` | layout, magnification and the mobile dial |
+| `catalog.js` | turns the data into objects, for the page and the build |
 | `app.js` | search, entries, situations |
 
 ## Credits

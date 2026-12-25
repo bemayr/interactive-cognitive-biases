@@ -1,0 +1,263 @@
+# Cognitive biases
+
+> 188 cognitive biases on one interactive wheel, each explained in a sentence with an everyday example. Try experiments, or look up a situation of your own.
+
+The names and grouping follow the Cognitive Bias Codex by John Manoogian III and Buster Benson. Text is licensed under CC BY-SA 4.0: quote it with a link to the page.
+
+- [Describe a situation](https://bemayr.github.io/interactive-cognitive-biases/situation/): Describe a decision, an argument or a mistake in your own words and see which cognitive biases may have been at work, and why. Nothing you write is sent anywhere.
+
+## Too much information
+
+We notice things that are already primed in memory or repeated often:
+
+- [Availability heuristic](https://bemayr.github.io/interactive-cognitive-biases/bias/availability-heuristic/): If examples come to mind easily, we assume the thing is common. Example: After a week of plane crash coverage, driving feels like the safer choice. It isn't.
+- [Attentional bias](https://bemayr.github.io/interactive-cognitive-biases/bias/attentional-bias/): What is on our mind decides what we see. Example: You're worried about your health, and suddenly every article seems to be about illness.
+- [Illusory truth effect](https://bemayr.github.io/interactive-cognitive-biases/bias/illusory-truth-effect/): Hear something often enough and it starts to sound true. Example: You've "always known" we use ten percent of our brain. You've only always heard it.
+- [Mere-exposure effect](https://bemayr.github.io/interactive-cognitive-biases/bias/mere-exposure-effect/): We grow to like things simply because we keep running into them. Example: The song you hated in June is somehow your favourite by August.
+- [Context effect](https://bemayr.github.io/interactive-cognitive-biases/bias/context-effect/): Surroundings change how we judge the thing itself. Example: The same wine tastes better in a restaurant with heavy cutlery.
+- [Cue-dependent forgetting](https://bemayr.github.io/interactive-cognitive-biases/bias/cue-dependent-forgetting/): A memory can be intact but out of reach until the right cue turns up. Example: You walk back to the kitchen and instantly remember why you had left it.
+- [Mood-congruent memory bias](https://bemayr.github.io/interactive-cognitive-biases/bias/mood-congruent-memory-bias/): We most easily recall things that match how we feel right now. Example: On a bad day, every other bad day comes back too.
+- [Frequency illusion](https://bemayr.github.io/interactive-cognitive-biases/bias/frequency-illusion/): Once you've noticed something, you see it everywhere. Example: You decide on a red Volvo and the streets fill up with red Volvos.
+- [Baader-Meinhof phenomenon](https://bemayr.github.io/interactive-cognitive-biases/bias/baader-meinhof-phenomenon/): The popular name for the frequency illusion: newly learned things seem to pop up at once. Example: You learn a new word on Monday and meet it three times by Friday.
+- [Empathy gap](https://bemayr.github.io/interactive-cognitive-biases/bias/empathy-gap/): In one state of mind, we can't properly imagine ourselves in another. Example: Fed and rested, you plan a strict diet for the hungry, tired person you'll be at nine.
+- [Omission bias](https://bemayr.github.io/interactive-cognitive-biases/bias/omission-bias/): Harm done by acting feels worse than equal harm done by not acting. Example: A parent fears the rare side effect of a vaccine more than the likelier disease.
+- [Base rate fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/base-rate-fallacy/): We fixate on the specific case and forget how common the thing is overall. Example: A positive test for a very rare disease is, more often than not, a false alarm.
+
+Bizarre, funny or striking things stick out more than ordinary ones:
+
+- [Bizarreness effect](https://bemayr.github.io/interactive-cognitive-biases/bias/bizarreness-effect/): Strange material is remembered better than ordinary material. Example: Of all the slides you saw today, you'll recall the one with the llama.
+- [Humor effect](https://bemayr.github.io/interactive-cognitive-biases/bias/humor-effect/): Funny things are easier to remember than things that aren't. Example: You remember the joke from the ad, though maybe not what it was selling.
+- [Von Restorff effect](https://bemayr.github.io/interactive-cognitive-biases/bias/von-restorff-effect/): The one item that differs from the rest is the one that sticks. Example: One line in a contract is highlighted. Guess which one you'll remember.
+- [Picture superiority effect](https://bemayr.github.io/interactive-cognitive-biases/bias/picture-superiority-effect/): Pictures are remembered better than words. Example: You know the face and the haircut, but not the name.
+- [Self-relevance effect](https://bemayr.github.io/interactive-cognitive-biases/bias/self-relevance-effect/): We remember information better when it has to do with us. Example: You forget most birthdays, except the ones close to your own.
+- [Negativity bias](https://bemayr.github.io/interactive-cognitive-biases/bias/negativity-bias/): Bad things weigh more than equally large good things. Example: Nine compliments and one criticism. You lie awake over the one.
+
+We notice when something has changed:
+
+- [Anchoring](https://bemayr.github.io/interactive-cognitive-biases/bias/anchoring/): The first number we hear pulls every later estimate towards it. Example: "Was 299, now 149" feels cheap. You have no idea what it should cost.
+- [Conservatism](https://bemayr.github.io/interactive-cognitive-biases/bias/conservatism/): We update our beliefs in the right direction, but not nearly far enough. Example: Three bad quarters in a row, and the forecast gets trimmed by one percent.
+- [Contrast effect](https://bemayr.github.io/interactive-cognitive-biases/bias/contrast-effect/): Things look different depending on what they stand next to. Example: After viewing two awful flats, the mediocre third one seems lovely.
+- [Distinction bias](https://bemayr.github.io/interactive-cognitive-biases/bias/distinction-bias/): Side by side, small differences look bigger than they'll ever feel. Example: In the shop one TV was clearly better. At home you'd never have known.
+- [Focusing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/focusing-effect/): We give too much weight to one aspect and forget all the rest. Example: You'd be happier in a sunny city, you think, forgetting that you'd still have your job.
+- [Framing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/framing-effect/): The same facts lead to different choices depending on the wording. Example: "90% fat-free" sells. "10% fat" doesn't.
+- [Money illusion](https://bemayr.github.io/interactive-cognitive-biases/bias/money-illusion/): We think in the number on the note, not in what it buys. Example: A 3% raise with 5% inflation feels like a raise.
+- [Weber-Fechner law](https://bemayr.github.io/interactive-cognitive-biases/bias/weber-fechner-law/): We perceive differences relative to the starting size, not in absolute terms. Example: You cross town to save 10 on a 20 lamp, but not to save 10 on a 900 laptop.
+
+We are drawn to details that confirm what we already believe:
+
+- [Confirmation bias](https://bemayr.github.io/interactive-cognitive-biases/bias/confirmation-bias/): We look for, notice and remember what supports the view we already hold. Example: You google "is coffee good for you" and stop reading once it is.
+- [Congruence bias](https://bemayr.github.io/interactive-cognitive-biases/bias/congruence-bias/): We test our own theory directly and never test the alternatives. Example: You restart the router and the internet returns. Would it have come back anyway?
+- [Post-purchase rationalization](https://bemayr.github.io/interactive-cognitive-biases/bias/post-purchase-rationalization/): After buying, we find reasons why it was a good buy. Example: The coat was expensive, but think of the cost per wear.
+- [Choice-supportive bias](https://bemayr.github.io/interactive-cognitive-biases/bias/choice-supportive-bias/): We remember our past choices as better than they were. Example: The university you picked was the right one. You barely recall why you hesitated.
+- [Selective perception](https://bemayr.github.io/interactive-cognitive-biases/bias/selective-perception/): Expectations filter what we perceive in the first place. Example: Two sets of fans watch the same match and see two different referees.
+- [Observer-expectancy effect](https://bemayr.github.io/interactive-cognitive-biases/bias/observer-expectancy-effect/): What a researcher expects can leak out and change how the subjects behave. Example: A teacher told that certain pupils are gifted treats them so, and they improve.
+- [Experimenter's bias](https://bemayr.github.io/interactive-cognitive-biases/bias/experimenters-bias/): People running a test tend to trust results that fit and doubt those that don't. Example: The A/B test you lost gets run again. The one you won doesn't.
+- [Observer effect](https://bemayr.github.io/interactive-cognitive-biases/bias/observer-effect/): People behave differently when they know they're being watched. Example: Everyone drives beautifully next to a police car.
+- [Expectation bias](https://bemayr.github.io/interactive-cognitive-biases/bias/expectation-bias/): Results that fit our expectations get waved through, others get checked twice. Example: The figure looks about right, so nobody opens the formula.
+- [Ostrich effect](https://bemayr.github.io/interactive-cognitive-biases/bias/ostrich-effect/): We avoid information that might be unpleasant. Example: You check your portfolio when markets rise, and find other things to do when they fall.
+- [Subjective validation](https://bemayr.github.io/interactive-cognitive-biases/bias/subjective-validation/): A statement seems true because it means something to us personally. Example: The horoscope mentions "a difficult conversation", and you know exactly which one.
+- [Continued influence effect](https://bemayr.github.io/interactive-cognitive-biases/bias/continued-influence-effect/): Wrong information keeps shaping our thinking even after it's been corrected. Example: The rumour was denied, and you still feel a bit odd about that restaurant.
+- [Semmelweis reflex](https://bemayr.github.io/interactive-cognitive-biases/bias/semmelweis-reflex/): New evidence is rejected on reflex because it contradicts the established view. Example: Doctors were told to wash their hands in 1847. Many were offended.
+
+We notice flaws in others more easily than in ourselves:
+
+- [Bias blind spot](https://bemayr.github.io/interactive-cognitive-biases/bias/bias-blind-spot/): We see biases in other people and believe we're less affected. Example: Reading this wheel, you've mostly been thinking of someone else.
+- [Naïve cynicism](https://bemayr.github.io/interactive-cognitive-biases/bias/naive-cynicism/): We expect others to be more self-serving than they are. Example: He offered to help you move. What does he want?
+- [Naïve realism](https://bemayr.github.io/interactive-cognitive-biases/bias/naive-realism/): We think we see the world as it is, so whoever disagrees must be misinformed. Example: If they'd only read up on it, they'd obviously agree with you.
+
+## Not enough meaning
+
+We find stories and patterns even in sparse data:
+
+- [Confabulation](https://bemayr.github.io/interactive-cognitive-biases/bias/confabulation/): The mind fills memory gaps with invented detail, without any intent to deceive. Example: You explain precisely why you chose it. The reason was made up a second ago.
+- [Clustering illusion](https://bemayr.github.io/interactive-cognitive-biases/bias/clustering-illusion/): Random data contains clumps, and we take the clumps for patterns. Example: Londoners saw targeted districts in where the V-1 bombs fell. It was chance.
+- [Insensitivity to sample size](https://bemayr.github.io/interactive-cognitive-biases/bias/insensitivity-to-sample-size/): We forget that small samples swing wildly. Example: The best schools are often small. So are the worst.
+- [Neglect of probability](https://bemayr.github.io/interactive-cognitive-biases/bias/neglect-of-probability/): When something feels strongly good or bad, we ignore how likely it is. Example: The jackpot doubles, the odds are absurd as ever, and you buy a ticket.
+- [Anecdotal fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/anecdotal-fallacy/): One vivid story beats a stack of statistics. Example: Your grandfather smoked daily and lived to 94.
+- [Illusion of validity](https://bemayr.github.io/interactive-cognitive-biases/bias/illusion-of-validity/): A coherent story makes us overconfident in our predictions. Example: The interview went so well that you never looked at the work sample.
+- [Masked-man fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/masked-man-fallacy/): Knowing something by one name doesn't mean we recognise it under another. Example: "I know my father. I don't know the masked man. So he isn't my father."
+- [Recency illusion](https://bemayr.github.io/interactive-cognitive-biases/bias/recency-illusion/): We believe something is new because we only just noticed it. Example: "People have started using literally wrongly." They have since the 1700s.
+- [Gambler's fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/gamblers-fallacy/): We expect chance to even itself out soon. Example: Five times red in a row, so black must be due. The wheel doesn't know that.
+- [Hot-hand fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/hot-hand-fallacy/): We expect a winning streak to continue. In some sports there's a small true effect, at roulette there's none. Example: You've won three rounds, so you raise the stakes.
+- [Illusory correlation](https://bemayr.github.io/interactive-cognitive-biases/bias/illusory-correlation/): We see a connection between things that aren't connected. Example: It always rains when you've washed the car. You don't count the dry days.
+- [Pareidolia](https://bemayr.github.io/interactive-cognitive-biases/bias/pareidolia/): We see faces and figures in random shapes. Example: The power socket looks shocked.
+- [Anthropomorphism](https://bemayr.github.io/interactive-cognitive-biases/bias/anthropomorphism/): We give human feelings and intentions to things that have none. Example: The printer senses that you're in a hurry.
+
+We fill in gaps from stereotypes, generalities and past experience:
+
+- [Group attribution error](https://bemayr.github.io/interactive-cognitive-biases/bias/group-attribution-error/): We take one member as typical of the group, or a group's decision as every member's opinion. Example: One rude tourist, and you have a theory about the whole country.
+- [Ultimate attribution error](https://bemayr.github.io/interactive-cognitive-biases/bias/ultimate-attribution-error/): Bad acts by outsiders show their character. Bad acts by our own were circumstances. Example: Their player is dirty. Ours was provoked.
+- [Stereotyping](https://bemayr.github.io/interactive-cognitive-biases/bias/stereotyping/): We expect traits from someone because of the group they belong to. Example: You ask the only woman in the meeting to take the notes.
+- [Essentialism](https://bemayr.github.io/interactive-cognitive-biases/bias/essentialism/): We believe categories have a fixed inner nature that explains everything. Example: "He's just not a maths person."
+- [Functional fixedness](https://bemayr.github.io/interactive-cognitive-biases/bias/functional-fixedness/): We only see the use an object was made for. Example: You hunt for a screwdriver for ten minutes with a coin in your pocket.
+- [Moral credential effect](https://bemayr.github.io/interactive-cognitive-biases/bias/moral-credential-effect/): Having done something good, we feel entitled to do something less good. Example: You cycled to work, so the weekend flight is fine.
+- [Just-world hypothesis](https://bemayr.github.io/interactive-cognitive-biases/bias/just-world-hypothesis/): We want to believe that people get what they deserve. Example: "She must have done something to get fired."
+- [Argument from fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/argument-from-fallacy/): A bad argument for something doesn't make the thing false. Example: He defended it terribly, so you concluded he was wrong.
+- [Authority bias](https://bemayr.github.io/interactive-cognitive-biases/bias/authority-bias/): We trust an opinion more because of who holds it. Example: The surgeon says it, so nobody in the room mentions that it's the other knee.
+- [Automation bias](https://bemayr.github.io/interactive-cognitive-biases/bias/automation-bias/): We trust the machine over our own eyes. Example: The navigation says turn left. There's a lake on the left.
+- [Bandwagon effect](https://bemayr.github.io/interactive-cognitive-biases/bias/bandwagon-effect/): The more people do something, the more people do it. Example: Two restaurants, one full and one empty. You queue for the full one.
+- [Placebo effect](https://bemayr.github.io/interactive-cognitive-biases/bias/placebo-effect/): Expecting a treatment to help can itself make us feel better. Example: The headache fades minutes after the pill, long before it could have worked.
+
+We imagine that people and things we know or like are better:
+
+- [Out-group homogeneity bias](https://bemayr.github.io/interactive-cognitive-biases/bias/out-group-homogeneity-bias/): They are all alike. We are all individuals. Example: Teenagers are all the same, unless you happen to be one.
+- [Cross-race effect](https://bemayr.github.io/interactive-cognitive-biases/bias/cross-race-effect/): We recognise faces from the ethnic group we grew up around more easily than others. Example: Eyewitnesses misidentify strangers from other groups more often, sometimes with terrible results.
+- [In-group favoritism](https://bemayr.github.io/interactive-cognitive-biases/bias/in-group-favoritism/): We treat people from our own group better, even when the group means nothing. Example: Split strangers by coin toss and they'll soon prefer their own half.
+- [Halo effect](https://bemayr.github.io/interactive-cognitive-biases/bias/halo-effect/): One good trait colours our view of all the others. Example: She's well dressed and charming, so she's probably good at her job too.
+- [Cheerleader effect](https://bemayr.github.io/interactive-cognitive-biases/bias/cheerleader-effect/): People look more attractive in a group than alone. Example: Everyone in the band photo is gorgeous. Seen one by one, less so.
+- [Positivity effect](https://bemayr.github.io/interactive-cognitive-biases/bias/positivity-effect/): With age, we pay more attention to the good than to the bad. Example: Your grandmother tells the story of the terrible trip, and it's all about the sunset.
+- [Not invented here](https://bemayr.github.io/interactive-cognitive-biases/bias/not-invented-here/): We reject ideas and products because they come from outside. Example: The team spends six months building what it could have bought on Tuesday.
+- [Reactive devaluation](https://bemayr.github.io/interactive-cognitive-biases/bias/reactive-devaluation/): A proposal loses value because the other side made it. Example: You'd have been happy with this deal, until they offered it.
+- [Well-traveled road effect](https://bemayr.github.io/interactive-cognitive-biases/bias/well-traveled-road-effect/): Familiar routes feel shorter than unfamiliar ones. Example: The way there takes for ever, but by the tenth time you hardly notice it.
+
+We simplify probabilities and numbers to make them easier to think about:
+
+- [Mental accounting](https://bemayr.github.io/interactive-cognitive-biases/bias/mental-accounting/): We treat money differently depending on where it came from or what it's for. Example: The tax refund goes on a treat while the overdraft keeps running.
+- [Appeal to probability fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/appeal-to-probability-fallacy/): Because something could happen, we take it as certain that it will. Example: Anything can be hacked, so why bother with a password.
+- [Normalcy bias](https://bemayr.github.io/interactive-cognitive-biases/bias/normalcy-bias/): We underestimate a disaster because things have always been normal so far. Example: The fire alarm goes off, and everybody finishes their coffee.
+- [Murphy's law](https://bemayr.github.io/interactive-cognitive-biases/bias/murphys-law/): "Anything that can go wrong will." We remember the times it did. Example: The toast always lands butter side down. You never counted.
+- [Zero-sum bias](https://bemayr.github.io/interactive-cognitive-biases/bias/zero-sum-bias/): We assume that one person's gain has to be another's loss. Example: A colleague gets praise, and it feels as if there's less left for you.
+- [Survivorship bias](https://bemayr.github.io/interactive-cognitive-biases/bias/survivorship-bias/): We study what made it through and forget what didn't. Example: Every famous dropout founder is famous. The other dropouts don't give talks.
+- [Subadditivity effect](https://bemayr.github.io/interactive-cognitive-biases/bias/subadditivity-effect/): The parts seem more likely than the whole they add up to. Example: People rate "death by cancer, heart disease or other natural causes" higher than "natural causes".
+- [Denomination effect](https://bemayr.github.io/interactive-cognitive-biases/bias/denomination-effect/): We spend small change more easily than the same sum in one large note. Example: The fifty survives for weeks. Five tens are gone by Thursday.
+- [Magic number 7±2](https://bemayr.github.io/interactive-cognitive-biases/bias/magic-number-7-2/): Short-term memory holds only a handful of items. Newer estimates say about four. Example: You can hold a phone number until someone asks you the time.
+
+We think we know what other people are thinking:
+
+- [Illusion of transparency](https://bemayr.github.io/interactive-cognitive-biases/bias/illusion-of-transparency/): We overestimate how well others can read our inner state. Example: You were sure the whole room could hear your heart. They thought you were calm.
+- [Curse of knowledge](https://bemayr.github.io/interactive-cognitive-biases/bias/curse-of-knowledge/): Once we know something, we can't imagine not knowing it. Example: The expert says "it's simple, really", and loses everyone in the first sentence.
+- [Spotlight effect](https://bemayr.github.io/interactive-cognitive-biases/bias/spotlight-effect/): We think people notice us far more than they do. Example: You spent the party hiding a stain that nobody saw.
+- [Extrinsic incentive error](https://bemayr.github.io/interactive-cognitive-biases/bias/extrinsic-incentive-error/): We think others are driven by money and rewards, and we by meaning. Example: "They're only here for the bonus. I actually care."
+- [Illusion of external agency](https://bemayr.github.io/interactive-cognitive-biases/bias/illusion-of-external-agency/): We credit an outside force for contentment we produced ourselves. Example: You made peace with the flat you got, then decided fate had picked it for you.
+- [Illusion of asymmetric insight](https://bemayr.github.io/interactive-cognitive-biases/bias/illusion-of-asymmetric-insight/): We think we understand others better than they understand us. Example: You can read your sister like a book. She has no idea about you, of course.
+
+We project our current mindset onto the past and the future:
+
+- [Telescoping effect](https://bemayr.github.io/interactive-cognitive-biases/bias/telescoping-effect/): Recent events feel longer ago than they are, distant ones more recent. Example: The nineties were ten years ago. Weren't they?
+- [Rosy retrospection](https://bemayr.github.io/interactive-cognitive-biases/bias/rosy-retrospection/): The past looks better from here than it did at the time. Example: The camping trip was magical. You've forgotten the rain, the fight and the wasps.
+- [Hindsight bias](https://bemayr.github.io/interactive-cognitive-biases/bias/hindsight-bias/): After the fact, it was obvious all along. Example: Everyone saw the crash coming. Nobody sold.
+- [Outcome bias](https://bemayr.github.io/interactive-cognitive-biases/bias/outcome-bias/): We judge a decision by how it turned out, not by how it was made. Example: He drove home drunk, and nothing happened, so it was fine.
+- [Moral luck](https://bemayr.github.io/interactive-cognitive-biases/bias/moral-luck/): We blame people for results they couldn't control. Example: Two drivers run the same red light. Only the one who hits someone is a monster.
+- [Declinism](https://bemayr.github.io/interactive-cognitive-biases/bias/declinism/): We believe that things are getting worse and used to be better. Example: "Young people today." The complaint is thousands of years old.
+- [Impact bias](https://bemayr.github.io/interactive-cognitive-biases/bias/impact-bias/): We overestimate how strongly and how long future events will affect us. Example: You thought the breakup would ruin the year. It ruined the spring.
+- [Pessimism bias](https://bemayr.github.io/interactive-cognitive-biases/bias/pessimism-bias/): We overestimate the chance that things will go badly. Example: The boss wants "a quick chat", and you've already drafted your CV.
+- [Planning fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/planning-fallacy/): We underestimate how long things take, even when we've done them before. Example: It'll be done by Friday. It was going to be done last Friday too.
+- [Time-saving bias](https://bemayr.github.io/interactive-cognitive-biases/bias/time-saving-bias/): We misjudge how much time going faster saves. Example: Going from 30 to 40 saves far more time per kilometre than going from 100 to 130.
+- [Pro-innovation bias](https://bemayr.github.io/interactive-cognitive-biases/bias/pro-innovation-bias/): We overrate a new thing's usefulness and overlook its limits. Example: The new tool will fix everything. So would the last one have.
+- [Projection bias](https://bemayr.github.io/interactive-cognitive-biases/bias/projection-bias/): We assume our future self will want what we want now. Example: You shop hungry and come home with food for a family of nine.
+- [Restraint bias](https://bemayr.github.io/interactive-cognitive-biases/bias/restraint-bias/): We overestimate our power to resist temptation. Example: You buy the big bag, because you'll only have a few.
+- [Self-consistency bias](https://bemayr.github.io/interactive-cognitive-biases/bias/self-consistency-bias/): We remember our past views as being the same as our present ones. Example: You were always against it. Your old messages disagree.
+
+## Need to act fast
+
+To act, we must feel confident that we matter and can make an impact:
+
+- [Overconfidence effect](https://bemayr.github.io/interactive-cognitive-biases/bias/overconfidence-effect/): We are more certain than we are correct. Example: When people say they're 99% sure, they're wrong far more than one time in a hundred.
+- [Social desirability bias](https://bemayr.github.io/interactive-cognitive-biases/bias/social-desirability-bias/): We give the answers that make us look good. Example: You told the dentist you floss every day.
+- [Third-person effect](https://bemayr.github.io/interactive-cognitive-biases/bias/third-person-effect/): We believe the media influences other people more than ourselves. Example: Advertising doesn't work on you. You just happen to like that brand.
+- [False consensus effect](https://bemayr.github.io/interactive-cognitive-biases/bias/false-consensus-effect/): We overestimate how many people think like us. Example: Everyone you know voted the same way, so how did they lose?
+- [Hard-easy effect](https://bemayr.github.io/interactive-cognitive-biases/bias/hard-easy-effect/): We're too confident on hard tasks and not confident enough on easy ones. Example: You underrated your driving test and overrated your chances at chess.
+- [Lake Wobegon effect](https://bemayr.github.io/interactive-cognitive-biases/bias/lake-wobegon-effect/): Named after a fictional town "where all the children are above average". Example: Every parent at the school gate has a gifted child.
+- [Dunning-Kruger effect](https://bemayr.github.io/interactive-cognitive-biases/bias/dunning-kruger-effect/): People with little skill in something tend to overrate how good they are at it. How much of this is a statistical artefact is still debated. Example: One weekend of tutorials, and you have notes for the professionals.
+- [Egocentric bias](https://bemayr.github.io/interactive-cognitive-biases/bias/egocentric-bias/): We lean on our own perspective and overrate our share in things. Example: Ask two flatmates how much of the cleaning they do. It adds up to 140%.
+- [Optimism bias](https://bemayr.github.io/interactive-cognitive-biases/bias/optimism-bias/): Bad things happen, but to other people. Example: You know the divorce rate. Nobody quotes it in their wedding speech.
+- [Forer effect](https://bemayr.github.io/interactive-cognitive-biases/bias/forer-effect/): We accept vague descriptions as uncannily accurate portraits of ourselves. Example: "You're outgoing at times, but reserved at others." How did they know?
+- [Barnum effect](https://bemayr.github.io/interactive-cognitive-biases/bias/barnum-effect/): Another name for the Forer effect: statements that fit everyone feel tailor-made. Example: The personality test got you exactly right. It got everyone exactly right.
+- [Self-serving bias](https://bemayr.github.io/interactive-cognitive-biases/bias/self-serving-bias/): Success is our doing. Failure is somebody else's. Example: You got an A. The teacher gave you a D.
+- [Actor-observer bias](https://bemayr.github.io/interactive-cognitive-biases/bias/actor-observer-bias/): We explain our own actions by the situation, other people's by their character. Example: You're late because of traffic. He's late because he's unreliable.
+- [Illusion of control](https://bemayr.github.io/interactive-cognitive-biases/bias/illusion-of-control/): We think we influence things that are down to chance. Example: You throw the dice harder when you need a six.
+- [Illusory superiority](https://bemayr.github.io/interactive-cognitive-biases/bias/illusory-superiority/): We overrate our own qualities compared with other people's. Example: In one well-known US survey, 93% called themselves better drivers than the median.
+- [Fundamental attribution error](https://bemayr.github.io/interactive-cognitive-biases/bias/fundamental-attribution-error/): We explain what people do by who they are and overlook their situation. Example: The waiter is rude. Or he's on his eleventh hour.
+- [Defensive attribution hypothesis](https://bemayr.github.io/interactive-cognitive-biases/bias/defensive-attribution-hypothesis/): The more an accident could happen to us, the more we need someone to blame. Example: "I'd never have parked there", you say, and feel a little safer.
+- [Trait ascription bias](https://bemayr.github.io/interactive-cognitive-biases/bias/trait-ascription-bias/): We see ourselves as many-sided and others as predictable. Example: You have moods. Your colleague has a personality.
+- [Effort justification](https://bemayr.github.io/interactive-cognitive-biases/bias/effort-justification/): The harder something was to get, the more we value it. Example: The hike was awful and the view was fog. "Totally worth it."
+- [Risk compensation](https://bemayr.github.io/interactive-cognitive-biases/bias/risk-compensation/): Feeling safer, we take more risks. Example: With the helmet on, you take the steep trail.
+- [Peltzman effect](https://bemayr.github.io/interactive-cognitive-biases/bias/peltzman-effect/): Safety rules can lose some of their benefit because people grow careless. Example: Named after an economist who argued that seat belts made drivers bolder.
+
+To stay focused, we favour the immediate, relatable thing in front of us:
+
+- [Hyperbolic discounting](https://bemayr.github.io/interactive-cognitive-biases/bias/hyperbolic-discounting/): We prefer a smaller reward now to a larger one later, and later change our minds. Example: The gym membership starts next month. Next month has said the same.
+- [Appeal to novelty](https://bemayr.github.io/interactive-cognitive-biases/bias/appeal-to-novelty/): Newer is taken to mean better. Example: Your phone works perfectly, and then the new one is announced.
+- [Identifiable victim effect](https://bemayr.github.io/interactive-cognitive-biases/bias/identifiable-victim-effect/): One person with a name moves us more than a thousand without. Example: A child in a well gets round-the-clock news. A famine gets a paragraph.
+
+To get things done, we complete what we've invested time and energy in:
+
+- [Sunk cost fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/sunk-cost-fallacy/): We carry on because of what we've already spent, not because of what's ahead. Example: The film is terrible, but you've paid for the ticket.
+- [Irrational escalation](https://bemayr.github.io/interactive-cognitive-biases/bias/irrational-escalation/): Having justified a course of action, we do more of it despite the evidence. Example: Two people at an auction, both far past the price of the thing.
+- [Escalation of commitment](https://bemayr.github.io/interactive-cognitive-biases/bias/escalation-of-commitment/): We put more into a failing plan, because stopping would admit the mistake. Example: The project is over budget and pointless, so it gets another year.
+- [Generation effect](https://bemayr.github.io/interactive-cognitive-biases/bias/generation-effect/): We remember what we came up with ourselves better than what we read. Example: Your own clumsy summary sticks. The textbook's perfect one doesn't.
+- [Loss aversion](https://bemayr.github.io/interactive-cognitive-biases/bias/loss-aversion/): Losing something hurts more than gaining the same thing pleases. Example: Finding a twenty is nice. Losing one spoils the afternoon.
+- [IKEA effect](https://bemayr.github.io/interactive-cognitive-biases/bias/ikea-effect/): We overvalue what we built ourselves. Example: It wobbles a little, but you'd never sell that shelf.
+- [Unit bias](https://bemayr.github.io/interactive-cognitive-biases/bias/unit-bias/): One portion feels like the right amount, whatever its size. Example: You finish the plate. It was a very big plate.
+- [Zero-risk bias](https://bemayr.github.io/interactive-cognitive-biases/bias/zero-risk-bias/): We'd rather remove a small risk completely than shrink a big one by more. Example: You pay extra to be entirely safe from something that was never going to happen.
+- [Disposition effect](https://bemayr.github.io/interactive-cognitive-biases/bias/disposition-effect/): Investors sell their winners too early and hold on to their losers. Example: You'll sell once it's back to what you paid.
+- [Pseudocertainty effect](https://bemayr.github.io/interactive-cognitive-biases/bias/pseudocertainty-effect/): We treat an outcome as certain when it's only certain within one stage of a gamble. Example: "Guaranteed prize for every finalist." You aren't a finalist.
+- [Processing difficulty effect](https://bemayr.github.io/interactive-cognitive-biases/bias/processing-difficulty-effect/): What takes more effort to read and think through is remembered better. Example: The paragraph you had to read three times is the one you can still explain.
+- [Endowment effect](https://bemayr.github.io/interactive-cognitive-biases/bias/endowment-effect/): Things become more valuable the moment they're ours. Example: You wouldn't pay 40 for that old bike, and you won't sell it for less than 150.
+- [Backfire effect](https://bemayr.github.io/interactive-cognitive-biases/bias/backfire-effect/): Contrary evidence can make us believe even more firmly. Later studies found this to be rare. Example: You send your uncle a fact check, and he sends you four more links.
+
+To avoid mistakes, we protect our autonomy and status and shun irreversible decisions:
+
+- [System justification](https://bemayr.github.io/interactive-cognitive-biases/bias/system-justification/): We defend the existing order, even when it works against us. Example: "That's just how things are done here."
+- [Reverse psychology](https://bemayr.github.io/interactive-cognitive-biases/bias/reverse-psychology/): Pushing for the opposite of what we want, and getting what we want. A tactic, rather than a bias. Example: "You probably wouldn't like it." Now the child has to try it.
+- [Reactance](https://bemayr.github.io/interactive-cognitive-biases/bias/reactance/): When someone limits our freedom, we want exactly what's forbidden. Example: "Do not touch." You hadn't been going to.
+- [Decoy effect](https://bemayr.github.io/interactive-cognitive-biases/bias/decoy-effect/): A third, clearly worse option makes one of the others look better. Example: Small 3, medium 6.50, large 7. Nobody is meant to buy the medium.
+- [Social comparison bias](https://bemayr.github.io/interactive-cognitive-biases/bias/social-comparison-bias/): We dislike and hold back people who compete with our own strengths. Example: You'd recommend anyone for the team, except the one who's good at your job.
+- [Status quo bias](https://bemayr.github.io/interactive-cognitive-biases/bias/status-quo-bias/): We prefer things to stay as they are. Example: You still pay the tariff you chose nine years ago.
+
+We favour options that look simple and complete over complex, ambiguous ones:
+
+- [Ambiguity bias](https://bemayr.github.io/interactive-cognitive-biases/bias/ambiguity-bias/): We avoid options when we don't know the odds. Example: You order the usual, because the special might be anything.
+- [Information bias](https://bemayr.github.io/interactive-cognitive-biases/bias/information-bias/): We want more information even when it can't change what we'll do. Example: One more report before the decision that everyone has already made.
+- [Belief bias](https://bemayr.github.io/interactive-cognitive-biases/bias/belief-bias/): We judge an argument by whether we like its conclusion. Example: The logic has a hole, but the ending is right, so you let it through.
+- [Rhyme-as-reason effect](https://bemayr.github.io/interactive-cognitive-biases/bias/rhyme-as-reason-effect/): If it rhymes, it seems truer. Example: "An apple a day keeps the doctor away." No study found that.
+- [Bike-shedding effect](https://bemayr.github.io/interactive-cognitive-biases/bias/bike-shedding-effect/): Another name for the law of triviality, after a committee debating a bike shed. Example: The reactor was approved in two minutes. The shed roof took an hour.
+- [Law of triviality](https://bemayr.github.io/interactive-cognitive-biases/bias/law-of-triviality/): Groups spend the most time on the least important things, because everyone understands them. Example: An hour on the logo, five minutes on the budget.
+- [Conjunction fallacy](https://bemayr.github.io/interactive-cognitive-biases/bias/conjunction-fallacy/): A detailed story feels more likely than a general one, though it can't be. Example: "A flood kills a thousand" seems less likely than "an earthquake causes a flood that kills a thousand".
+- [Occam's razor](https://bemayr.github.io/interactive-cognitive-biases/bias/occams-razor/): The explanation with the fewest assumptions is a good place to start. A useful rule, unless simple gets mistaken for true. Example: The site is down. It's more likely the config than a foreign power.
+- [Less-is-better effect](https://bemayr.github.io/interactive-cognitive-biases/bias/less-is-better-effect/): A smaller but perfect set seems better than a larger, flawed one, until we compare them. Example: 24 intact plates look worth more than 31 intact ones with nine broken ones thrown in.
+
+## What should we remember?
+
+We edit and reinforce memories after the fact:
+
+- [Misattribution of memory](https://bemayr.github.io/interactive-cognitive-biases/bias/misattribution-of-memory/): We remember the content, but attach it to the wrong source. Example: "You told me that." It was a podcast.
+- [Source confusion](https://bemayr.github.io/interactive-cognitive-biases/bias/source-confusion/): We mix up where a memory came from, sometimes even whether we lived it. Example: Is that a childhood memory, or a photo you've seen a hundred times?
+- [Cryptomnesia](https://bemayr.github.io/interactive-cognitive-biases/bias/cryptomnesia/): A forgotten memory returns and passes for an original idea. Example: You write a wonderful melody. It's already somebody's wonderful melody.
+- [False memory](https://bemayr.github.io/interactive-cognitive-biases/bias/false-memory/): We remember things that never happened. Example: Many people recall the Monopoly man's monocle. He never had one.
+- [Suggestibility](https://bemayr.github.io/interactive-cognitive-biases/bias/suggestibility/): We take in other people's suggestions as if they were our own memories. Example: "Remember how you got lost at the fair?" After the third telling, you do.
+- [Spacing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/spacing-effect/): We remember more when we learn in several sittings instead of one. Example: Ten minutes a day for a week beats seventy minutes on Sunday night.
+
+We discard specifics to form generalities:
+
+- [Implicit associations](https://bemayr.github.io/interactive-cognitive-biases/bias/implicit-associations/): Concepts are linked in memory, and the links steer us without our noticing. Example: You hear "nurse" and picture a woman before you've thought about it.
+- [Implicit stereotypes](https://bemayr.github.io/interactive-cognitive-biases/bias/implicit-stereotypes/): Stereotypes affect our judgement even when we reject them. Example: The same CV gets fewer calls with a foreign-sounding name.
+- [Stereotypical bias](https://bemayr.github.io/interactive-cognitive-biases/bias/stereotypical-bias/): Memory bends towards the stereotype. Example: Recalling the story later, you've turned the engineer into a man.
+- [Prejudice](https://bemayr.github.io/interactive-cognitive-biases/bias/prejudice/): We've made up our minds about someone before we've met them. Example: You've seen the tattoo and closed the case.
+- [Negativity bias](https://bemayr.github.io/interactive-cognitive-biases/bias/negativity-bias-in-memory/): Unpleasant memories stay more vivid than neutral ones. Example: You've forgotten a thousand uneventful flights, but not the one with turbulence.
+- [Fading affect bias](https://bemayr.github.io/interactive-cognitive-biases/bias/fading-affect-bias/): The feelings attached to bad memories fade faster than those attached to good ones. Example: You can laugh about the wedding speech now. It took a while.
+
+We reduce events and lists to their key elements:
+
+- [Peak-end rule](https://bemayr.github.io/interactive-cognitive-biases/bias/peak-end-rule/): We judge an experience by its most intense moment and its ending. Example: A lovely holiday, then nine hours at the airport. "It was all right."
+- [Leveling and sharpening](https://bemayr.github.io/interactive-cognitive-biases/bias/leveling-and-sharpening/): Retelling a story, we drop some details and exaggerate others. Example: The fish gets bigger, and the friend who actually caught it disappears.
+- [Misinformation effect](https://bemayr.github.io/interactive-cognitive-biases/bias/misinformation-effect/): What we learn after an event changes our memory of the event. Example: Asked how fast the cars were going when they "smashed", witnesses recall higher speeds.
+- [Serial recall effect](https://bemayr.github.io/interactive-cognitive-biases/bias/serial-recall-effect/): We remember a list best in its original order. Example: What comes before R in the alphabet? You just started singing.
+- [List-length effect](https://bemayr.github.io/interactive-cognitive-biases/bias/list-length-effect/): From a longer list we remember more items, but a smaller share of them. Example: You forget one of five things at the shop, and nine of twenty.
+- [Duration neglect](https://bemayr.github.io/interactive-cognitive-biases/bias/duration-neglect/): How long something lasted barely affects how we remember it. Example: Two weeks at the beach and one week at the beach leave the same memory.
+- [Modality effect](https://bemayr.github.io/interactive-cognitive-biases/bias/modality-effect/): How well we remember depends on whether we heard it or read it. Example: You remember the end of a list better if someone read it out to you.
+- [Memory inhibition](https://bemayr.github.io/interactive-cognitive-biases/bias/memory-inhibition/): Forgetting some things helps us remember others. Example: You can recall today's parking spot because yesterday's has been pushed aside.
+- [Primacy effect](https://bemayr.github.io/interactive-cognitive-biases/bias/primacy-effect/): The first items in a list stick better than the middle. Example: You remember the first person you were introduced to, then it's a blur.
+- [Recency effect](https://bemayr.github.io/interactive-cognitive-biases/bias/recency-effect/): The last items stick, because they're still in short-term memory. Example: In the yearly review, only November seems to have happened.
+- [Part-list cueing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/part-list-cueing-effect/): Being given part of a list makes it harder to recall the rest. Example: Someone names five of the seven dwarfs, and now you'll never get the others.
+- [Serial-position effect](https://bemayr.github.io/interactive-cognitive-biases/bias/serial-position-effect/): We remember the beginning and the end of a list, and lose the middle. Example: Of ten job candidates, the fifth and sixth have a problem.
+- [Suffix effect](https://bemayr.github.io/interactive-cognitive-biases/bias/suffix-effect/): One irrelevant word at the end of a spoken list wipes out the last items. Example: "Milk, eggs, bread, okay?" And the bread is gone.
+
+We store memories differently based on how they were experienced:
+
+- [Levels of processing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/levels-of-processing-effect/): The more deeply we think about something, the better it stays. Example: Highlighting the page does little. Explaining it to a friend does a lot.
+- [Absent-mindedness](https://bemayr.github.io/interactive-cognitive-biases/bias/absent-mindedness/): We forget because we weren't paying attention in the first place. Example: You find the keys in the fridge, next to the milk.
+- [Testing effect](https://bemayr.github.io/interactive-cognitive-biases/bias/testing-effect/): Trying to recall something teaches more than reading it again. Example: Flashcards beat the highlighter.
+- [Next-in-line effect](https://bemayr.github.io/interactive-cognitive-biases/bias/next-in-line-effect/): We barely remember what was said just before our own turn. Example: In the round of introductions, the person before you has no name.
+- [Google effect](https://bemayr.github.io/interactive-cognitive-biases/bias/google-effect/): We forget what we know we can look up. Example: You know no phone number by heart except the one from your childhood.
+- [Tip of the tongue](https://bemayr.github.io/interactive-cognitive-biases/bias/tip-of-the-tongue/): We know that we know it, and still can't get it out. Example: It starts with a B. He was in that film. With the boat.
