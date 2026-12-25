@@ -1,5 +1,7 @@
 # Interactive cognitive biases
 
+https://bemayr.github.io/interactive-cognitive-biases/
+
 All 188 biases of the Cognitive Bias Codex on one wheel, with a short explanation and an everyday example for each, and small experiments for some.
 
 - **The wheel** opens up around the pointer. On a phone it becomes a dial you spin. It can be arranged by why a bias happens, by where you meet it, or alphabetically.
@@ -27,4 +29,8 @@ There's no build step and there are no dependencies. Open `index.html`, or serve
 
 ## Credits
 
-After the [Cognitive Bias Codex](https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg) by John Manoogian III, with categories by Buster Benson, based on Wikipedia's [list of cognitive biases](https://en.wikipedia.org/wiki/List_of_cognitive_biases). The codex is licensed under CC BY-SA 4.0. Explanations and examples were newly written for this project. The typeface is Archivo, under the SIL Open Font License (`fonts/OFL.txt`).
+After the [Cognitive Bias Codex](https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg) by John Manoogian III, with categories by Buster Benson, based on Wikipedia's [list of cognitive biases](https://en.wikipedia.org/wiki/List_of_cognitive_biases). The names and grouping were adapted from it: redrawn as an interactive page, regrouped in two further ways, and given new explanations, examples and experiments.
+
+## License
+
+[CC BY-SA 4.0](LICENSE), the same as the codex. You may share and adapt this, including commercially, if you give credit and keep the license. The exception is the typeface, Archivo, which is under the SIL Open Font License (`fonts/OFL.txt`).

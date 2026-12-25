@@ -1,30 +1,22 @@
 /*
   The wheel. On wide screens it's a full circle that opens up around the pointer.
   On narrow ones the same circle becomes a dial, seen from its right-hand edge, that you spin.
+
+  It's a canvas because rescaling and turning 188 pieces of SVG text on every frame is slow, above
+  all in Firefox. Each label is drawn once per size step into an off-screen sheet, and a frame only
+  moves, turns and scales those images.
 */
 (() => {
-  const NS = "http://www.w3.org/2000/svg";
   const TAU = Math.PI * 2;
-  const s = (tag, attrs = {}, parent) => {
-    const el = document.createElementNS(NS, tag);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    if (parent) parent.append(el);
-    return el;
-  };
+  const ABOVE = 56; // the canvas reaches this far up behind the page header
   const wrap = (a) => a - TAU * Math.round(a / TAU);
   const ease = (t) => 1 - Math.pow(1 - t, 4);
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  window.createWheel = (svg, biases, { onFocus, onOpen }) => {
+  window.createWheel = (canvas, biases, { onFocus, onOpen }) => {
     const narrow = matchMedia("(max-width: 819px)");
-    const branches = s("g", {}, svg), twigs = s("g", {}, svg), titles = s("g", {}, svg), leavesEl = s("g", {}, svg);
-    const leaves = biases.map((b) => {
-      const g = s("g", { class: "leaf" + (b.demo ? " try" : ""), "data-sec": b.sec }, leavesEl);
-      s("circle", { r: 2.6 }, g);
-      const text = s("text", { x: 9 }, g);
-      text.textContent = b.name;
-      return { b, g, text, twig: s("path", { class: "twig", "data-sec": b.sec }, twigs), a: 0, ga: 0, flip: null };
-    });
+    const ctx = canvas.getContext("2d");
+    const leaves = biases.map((b) => ({ b, a: 0, ga: 0, len: 0, hit: false }));
     const byId = new Map(leaves.map((l) => [l.b.id, l]));
 
     let order = [], sections = [], groups = [];
@@ -39,8 +31,7 @@
       const step = TAU / total;
       let at = gapS / 2;
       order = []; sections = []; groups = [];
-      branches.replaceChildren(); titles.replaceChildren();
-      sectionsIn.forEach((sec, si) => {
+      sectionsIn.forEach((sec) => {
         const from = at;
         const mine = sec.groups.map((ids, gi) => {
           if (gi) at += gapG;
@@ -51,16 +42,11 @@
             l.to = (at + 0.5) * step; l.gto = mid; at += 1;
             order.push(l);
           });
-          return { a: mid, el: s("path", { class: "branch", ...(sec.sec && { "data-sec": sec.sec }) }, branches) };
+          return { a: mid, sec: sec.sec };
         });
         const mid = ((from + at) / 2) * step;
         mine.forEach((g) => { g.root = mid; groups.push(g); });
-        const id = "arc" + si;
-        const path = s("path", { id, fill: "none" }, titles);
-        const text = s("text", { class: "title", "text-anchor": "middle", ...(sec.sec && { "data-sec": sec.sec }) }, titles);
-        const tp = s("textPath", { href: "#" + id, startOffset: "50%" }, text);
-        tp.textContent = sec.title;
-        sections.push({ a: mid, path, text });
+        sections.push({ a: mid, sec: sec.sec, title: sec.title });
         at += gapS;
       });
       if (instant || still.matches) { leaves.forEach((l) => { l.a = l.to; l.ga = l.gto; }); anim = 1; }
@@ -69,25 +55,52 @@
       kick();
     }
 
+    let ink = {}, sheets = new Map(), dpr = 1, lit = false;
+    const face = (px, bold) => `${bold ? 700 : 400} condensed ${px}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+
+    function readColours() {
+      const css = getComputedStyle(document.documentElement);
+      ink = Object.fromEntries(["ink", "bg", "info", "meaning", "fast", "memory"].map((k) => [k, css.getPropertyValue("--" + k).trim()]));
+      sheets.clear();
+    }
+
+    /* All labels at one size. Sizes are made when first needed. */
+    function sheet(level) {
+      if (sheets.has(level)) return sheets.get(level);
+      const k = level * dpr, columns = 4, rows = Math.ceil(leaves.length / columns);
+      const cw = Math.ceil(longest * k) + 4, ch = Math.ceil(G.font * 1.6 * k);
+      const el = document.createElement("canvas");
+      el.width = cw * columns; el.height = ch * rows;
+      const c = el.getContext("2d");
+      c.font = face(G.font * k); c.textBaseline = "middle"; c.fillStyle = ink.ink;
+      leaves.forEach((l, i) => c.fillText(l.b.name, (i % columns) * cw + 2, (Math.floor(i / columns) + 0.5) * ch));
+      const out = { el, cw, ch, k, columns };
+      sheets.set(level, out);
+      return out;
+    }
+
     function measure() {
-      const r = svg.getBoundingClientRect();
+      const r = canvas.getBoundingClientRect();
       if (!r.width) return;
-      W = r.width; H = r.height; dial = narrow.matches;
+      dial = narrow.matches;
+      dpr = Math.min(3, window.devicePixelRatio || 1);
+      const top = dial ? 0 : ABOVE;
+      W = r.width; H = r.height - top;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(r.height * dpr);
       if (dial) {
         const R = 430;
-        G = { cx: 118 - R, cy: H / 2, leaf: R, group: R - 62, hub: R - 200, title: 0, font: 11, mag: 1.7, k: 1.8 };
+        G = { cx: 118 - R, cy: H / 2, leaf: R, group: R - 62, hub: R - 200, title: 0, font: 11, mag: 1.7, k: 1.8, top };
       } else {
         const u = Math.min(W, H) / 1050;
-        G = { cx: W / 2, cy: H / 2, leaf: 352 * u, group: 252 * u, hub: 168 * u, title: 498 * u, font: Math.max(7, 9.8 * u), mag: Math.max(1.75, 15 / (9.8 * u)), k: 2.4, u };
-        titles.setAttribute("font-size", 18 * u);
+        G = { cx: W / 2, cy: H / 2 + top, leaf: 352 * u, group: 252 * u, hub: 168 * u, title: 498 * u, font: Math.max(7, 9.8 * u), mag: Math.max(1.75, 15 / (9.8 * u)), k: 2.4, u, top };
       }
-      leavesEl.setAttribute("font-size", G.font);
-      leaves.forEach((l) => { l.len = l.text.getComputedTextLength(); });
+      sheets.clear();
+      ctx.font = face(100);
+      leaves.forEach((l, i) => { l.i = i; l.len = (ctx.measureText(l.b.name).width * G.font) / 100; });
       longest = Math.max(...leaves.map((l) => l.len));
-      titles.style.display = dial ? "none" : "";
       if (dial) { powerTo = power = 1; focus = focusTo = Math.PI / 2; spinTo(selected || hover || order[0], true); }
       else { rot = 0; rotTo = null; speed = 0; hover = null; refocus(); }
-      api.onLayout?.({ dial, ...G });
+      api.onLayout?.({ dial, ...G, cy: G.cy - top });
       kick();
     }
 
@@ -96,43 +109,87 @@
       const d = wrap(a + rot - focus), k = G.k * power, x = Math.abs(d) / Math.PI;
       return [focus + Math.sign(d) * Math.PI * (((k + 1) * x) / (k * x + 1)), (k + 1) / (k * x + 1) ** 2];
     }
-    const px = (a, r) => (G.cx + r * Math.sin(a)).toFixed(1) + " " + (G.cy - r * Math.cos(a)).toFixed(1);
-    const link = (a, ra, b, rb) => { const m = (ra + rb) / 2; return `M${px(a, ra)}C${px(a, m)} ${px(b, m)} ${px(b, rb)}`; };
+    const X = (a, r) => G.cx + r * Math.sin(a), Y = (a, r) => G.cy - r * Math.cos(a);
+    const link = (a, ra, b, rb) => {
+      const m = (ra + rb) / 2;
+      ctx.moveTo(X(a, ra), Y(a, ra));
+      ctx.bezierCurveTo(X(a, m), Y(a, m), X(b, m), Y(b, m), X(b, rb), Y(b, rb));
+    };
+    const strokes = (list, colour, alpha, width, path) => {
+      if (!list.length) return;
+      ctx.beginPath(); list.forEach(path);
+      ctx.strokeStyle = colour; ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.stroke();
+    };
 
-    /* The largest scale at which labels still fit above and below. Mostly shared, so neighbours match in size. */
+    /* The largest scale at which labels still fit on the canvas. Mostly shared, so neighbours match in size. */
     function room(l, a) {
       if (dial) return G.mag;
-      const c = Math.abs(Math.cos(a));
-      return c < 0.3 ? G.mag : Math.max(0.5, Math.min(G.mag, ((G.cy + (Math.cos(a) > 0 ? 48 : 6)) / c - G.leaf) / (Math.max(l.len, longest * 0.8) * 1.08 + 12)));
+      const c = Math.cos(a), n = Math.abs(Math.sin(a));
+      const up = c > 0 ? G.cy - 8 : H + G.top - G.cy - 2;
+      const reach = Math.min(Math.abs(c) < 0.3 ? 1e9 : up / Math.abs(c), n < 0.3 ? 1e9 : (G.cx - 4) / n);
+      return Math.max(0.5, Math.min(G.mag, (reach - G.leaf) / (Math.max(l.len, longest * 0.8) * 1.08 + 12)));
+    }
+
+    function drawLeaf(l, on) {
+      const a = l.now, flip = Math.sin(a) < 0, scale = l.scale, colour = ink[l.b.sec];
+      const t = a - Math.PI / 2 + (flip ? Math.PI : 0), q = scale * dpr, cos = Math.cos(t) * q, sin = Math.sin(t) * q;
+      ctx.setTransform(cos, sin, -sin, cos, X(a, G.leaf) * dpr, Y(a, G.leaf) * dpr);
+      ctx.globalAlpha = lit && !l.hit && !on ? 0.13 : 1;
+      ctx.beginPath(); ctx.arc(0, 0, 2.6, 0, TAU);
+      ctx.fillStyle = l.b.demo ? ink.bg : colour; ctx.fill();
+      ctx.strokeStyle = colour; ctx.lineWidth = 1.4; ctx.stroke();
+      if (on) {
+        ctx.font = face(G.font, true); ctx.textAlign = flip ? "right" : "left"; ctx.textBaseline = "middle"; ctx.fillStyle = colour;
+        ctx.fillText(l.b.name, flip ? -9 : 9, 0);
+      } else {
+        const s = sheet([0.6, 0.8, 1, 1.35].find((x) => x >= scale - 0.01) || G.mag);
+        const w = s.cw / s.k, h = s.ch / s.k, pad = 2 / s.k;
+        ctx.drawImage(s.el, (l.i % s.columns) * s.cw, Math.floor(l.i / s.columns) * s.ch, s.cw, s.ch, flip ? -9 - l.len - pad : 9 - pad, -h / 2, w, h);
+      }
+    }
+
+    function drawTitle(t) {
+      const [a, m] = warp(t.a), alpha = Math.max(0, Math.min(1, 1 - (m - 1.1) * 1.6));
+      if (!alpha) return;
+      const low = Math.cos(a) < 0, r = G.title + (low ? 13 * G.u : 0), size = 18 * G.u, dir = low ? -1 : 1;
+      ctx.font = `700 ${size}px Archivo, "Helvetica Neue", Arial, sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.globalAlpha = alpha; ctx.fillStyle = ink[t.sec || "ink"];
+      const total = ctx.measureText(t.title).width;
+      for (let i = 0; i < t.title.length; i++) {
+        const mid = (ctx.measureText(t.title.slice(0, i)).width + ctx.measureText(t.title.slice(0, i + 1)).width) / 2;
+        const at = a + (dir * (mid - total / 2)) / r, turn = at + (low ? Math.PI : 0);
+        ctx.setTransform(Math.cos(turn) * dpr, Math.sin(turn) * dpr, -Math.sin(turn) * dpr, Math.cos(turn) * dpr, X(at, r) * dpr, Y(at, r) * dpr);
+        ctx.fillText(t.title[i], 0, 0);
+      }
     }
 
     function draw() {
+      if (!W) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H + G.top);
+      const shown = [];
       for (const l of leaves) {
         const [a, m] = warp(l.a);
         l.now = a;
-        const visible = !dial || Math.abs(wrap(a - focus)) < 1.1;
-        l.g.style.display = l.twig.style.display = visible ? "" : "none";
-        if (!visible) continue;
-        const flip = Math.sin(a) < 0;
-        if (flip !== l.flip) {
-          l.flip = flip;
-          l.text.setAttribute("text-anchor", flip ? "end" : "start");
-          l.text.setAttribute("x", flip ? -9 : 9);
-        }
-        const deg = (a * 180) / Math.PI - 90 + (flip ? 180 : 0);
-        l.g.setAttribute("transform", `translate(${px(a, G.leaf)})rotate(${deg.toFixed(2)})scale(${Math.min(room(l, a), Math.max(0.5, m)).toFixed(3)})`);
-        l.twig.setAttribute("d", link(warp(l.ga)[0], G.group, a, G.leaf - 4));
+        if (dial && Math.abs(wrap(a - focus)) > 1.1) continue;
+        l.scale = Math.min(room(l, a), Math.max(0.5, m));
+        l.gnow = warp(l.ga)[0];
+        shown.push(l);
       }
-      for (const g of groups) {
-        g.el.setAttribute("d", link(g.root + rot + wrap(warp(g.root)[0] - g.root - rot), G.hub, warp(g.a)[0], G.group));
-        g.el.style.display = dial ? "none" : "";
+      const isOn = (l) => l === hover || l === selected;
+      const twig = (l) => link(l.gnow, G.group, l.now, G.leaf - 4);
+      for (const sec of ["info", "meaning", "fast", "memory"]) {
+        const mine = shown.filter((l) => l.b.sec === sec);
+        if (!dial) strokes(groups.filter((g) => g.sec === sec), ink[sec], lit ? 0.12 : 0.35, 1,
+          (g) => link(g.root + rot + wrap(warp(g.root)[0] - g.root - rot), G.hub, warp(g.a)[0], G.group));
+        strokes(mine.filter((l) => !isOn(l) && !(lit && l.hit)), ink[sec], lit ? 0.13 : 0.35, 1, twig);
+        strokes(mine.filter((l) => !isOn(l) && lit && l.hit), ink[sec], 0.6, 1, twig);
+        strokes(mine.filter(isOn), ink[sec], 1, 1.8, twig);
       }
-      if (!dial) for (const t of sections) {
-        const [a, m] = warp(t.a);
-        const low = Math.cos(a) < 0, r = G.title + (low ? 13 * G.u : 0), w = 1.5;
-        t.path.setAttribute("d", low ? `M${px(a + w, r)}A${r} ${r} 0 0 0 ${px(a - w, r)}` : `M${px(a - w, r)}A${r} ${r} 0 0 1 ${px(a + w, r)}`);
-        t.text.style.opacity = Math.max(0, Math.min(1, 1 - (m - 1.1) * 1.6));
-      }
+      if (!dial) sections.forEach(drawTitle);
+      shown.filter((l) => !isOn(l)).forEach((l) => drawLeaf(l, false));
+      shown.filter(isOn).forEach((l) => drawLeaf(l, true));
+      ctx.globalAlpha = 1;
     }
 
     function frame(now) {
@@ -172,8 +229,7 @@
       if (now) { rot = rotTo; rotTo = null; }
       kick();
     }
-    function mark() { for (const l of leaves) { const on = l === hover || l === selected; l.g.classList.toggle("on", on); l.twig.classList.toggle("on", on); if (on && l.g.nextSibling) leavesEl.append(l.g); } }
-    function setHover(l) { if (l === hover) return; hover = l; mark(); onFocus((l || selected)?.b || null); }
+    function setHover(l) { if (l === hover) return; hover = l; kick(); onFocus((l || selected)?.b || null); }
     function refocus() {
       if (dial) return;
       if (selected) { focusTo = selected.to; powerTo = 1; } else powerTo = 0;
@@ -181,12 +237,12 @@
     }
 
     const where = (e) => {
-      const r = svg.getBoundingClientRect(), x = e.clientX - r.left - G.cx, y = e.clientY - r.top - G.cy;
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left - G.cx, y = e.clientY - r.top - G.cy;
       return { a: Math.atan2(x, -y), d: Math.hypot(x, y), y: e.clientY - r.top };
     };
     const inRing = (d) => d > G.hub * 1.12 && d < G.title * 1.1;
 
-    svg.addEventListener("pointermove", (e) => {
+    canvas.addEventListener("pointermove", (e) => {
       if (dial) {
         if (!drag) return;
         const dy = e.clientY - drag.y, dt = Math.max(1, e.timeStamp - drag.t);
@@ -200,10 +256,10 @@
       if (!inRing(p.d)) { setHover(null); refocus(); return; }
       focusTo = p.a; powerTo = 1; setHover(nearest()); kick();
     });
-    svg.addEventListener("pointerleave", () => { if (!dial) { setHover(null); refocus(); } });
-    svg.addEventListener("pointerdown", (e) => {
+    canvas.addEventListener("pointerleave", () => { if (!dial) { setHover(null); refocus(); } });
+    canvas.addEventListener("pointerdown", (e) => {
       if (!dial) return;
-      svg.setPointerCapture(e.pointerId);
+      canvas.setPointerCapture(e.pointerId);
       drag = { y: e.clientY, t: e.timeStamp, moved: 0, v: 0 }; speed = 0; rotTo = null;
     });
     const release = (e) => {
@@ -217,15 +273,15 @@
       } else if (e.timeStamp - d.t < 80 && Math.abs(d.v) > 0.002 && !still.matches) { speed = Math.max(-0.12, Math.min(0.12, d.v)); kick(); }
       else spinTo(nearest());
     };
-    svg.addEventListener("pointerup", release);
-    svg.addEventListener("pointercancel", release);
-    svg.addEventListener("click", (e) => {
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
+    canvas.addEventListener("click", (e) => {
       if (dial) return;
       const p = where(e);
       if (!inRing(p.d)) return;
       focusTo = p.a; onOpen(nearest(p.a).b);
     });
-    svg.addEventListener("keydown", (e) => {
+    canvas.addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       const current = hover || selected;
       if (step) {
@@ -237,16 +293,19 @@
 
     const api = {
       arrange,
-      select(id) { selected = byId.get(id) || null; hover = null; mark(); if (dial) spinTo(selected, true); else refocus(); onFocus(selected?.b || null); },
+      select(id) { selected = byId.get(id) || null; hover = null; kick(); if (dial) spinTo(selected, true); else refocus(); onFocus(selected?.b || null); },
       light(ids) {
-        svg.classList.toggle("lit", !!ids);
-        leaves.forEach((l) => { const hit = !!ids && ids.has(l.b.id); l.g.classList.toggle("hit", hit); l.twig.classList.toggle("hit", hit); });
+        lit = !!ids;
+        leaves.forEach((l) => { l.hit = lit && ids.has(l.b.id); });
+        kick();
       },
       order: () => order.map((l) => l.b),
       measure,
     };
-    new ResizeObserver(measure).observe(svg);
-    document.fonts?.ready.then(measure);
+    new ResizeObserver(measure).observe(canvas);
+    readColours();
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColours(); kick(); });
+    Promise.all([400, 700].map((w) => document.fonts.load(`${w} condensed 12px Archivo`))).then(measure, () => {});
     return api;
   };
 })();

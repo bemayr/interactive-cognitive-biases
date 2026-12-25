@@ -42,23 +42,11 @@ nav a[aria-current] { color: var(--ink); box-shadow: 0 2px 0 var(--ink); }
 
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 480px); }
 #stage { position: relative; min-width: 0; }
-#wheel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#wheel { position: absolute; top: -56px; left: 0; width: 100%; height: calc(100% + 56px); cursor: pointer; user-select: none; -webkit-user-select: none; }
 #wheel:focus { outline: none; }
 #wheel:focus-visible ~ #hub { outline: 2px solid var(--line); outline-offset: 6px; }
 #panel { overflow-y: auto; padding: 16px 40px 40px 24px; }
 
-.leaf text { font-stretch: 80%; fill: var(--ink); dominant-baseline: central; }
-.leaf circle, .leaf.try circle { fill: var(--c); stroke: var(--c); stroke-width: 1.4; }
-.leaf.try circle { fill: var(--bg); }
-.leaf.on text { font-weight: 700; fill: var(--c); }
-.twig, .branch { fill: none; stroke: var(--c); stroke-width: 1; opacity: .35; }
-.twig.on { opacity: 1; stroke-width: 1.8; }
-.lit .leaf, .lit .twig { opacity: .13; }
-.lit .leaf.hit { opacity: 1; }
-.lit .twig.hit { opacity: .6; }
-.lit .leaf.on, .lit .twig.on { opacity: 1; }
-.lit .branch { opacity: .12; }
-.title { font-weight: 700; fill: var(--c, var(--ink)); }
 [data-sec="info"] { --c: var(--info); }
 [data-sec="meaning"] { --c: var(--meaning); }
 [data-sec="fast"] { --c: var(--fast); }
@@ -159,7 +147,7 @@ output { font-weight: 700; min-width: 3em; text-align: right; font-variant-numer
   nav { gap: 18px; font-size: 15px; padding: 0; }
   main { display: block; }
   #stage { height: calc(100dvh - 50px); max-height: 760px; overflow: hidden; }
-  #wheel { height: calc(100% - 190px); overflow: hidden; touch-action: none; cursor: grab; }
+  #wheel { top: 0; height: calc(100% - 190px); touch-action: none; cursor: grab; }
   #hub { transform: none; left: 0 !important; top: auto !important; bottom: 0; width: 100% !important; height: 190px !important; padding: 12px 20px 0; text-align: left; justify-content: flex-start; font-size: 16px; pointer-events: auto; background: var(--bg); }
   #hub strong { font-size: 24px; }
   #hub .open { display: inline-block; margin-top: 8px; }

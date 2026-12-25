@@ -78,7 +78,7 @@
       h("h2", { className: "gap" }, "Catch yourself"),
       h("p", {}, "The hollow dots have a small experiment to go with them. A few to start with:"),
       names(["Anchoring", "Confirmation bias", "Survivorship bias", "False memory", "Overconfidence effect", "Clustering illusion", "Framing effect"].map((n) => byName.get(n))),
-      h("p", { className: "soft small gap" }, "After the ", h("a", { href: "https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg" }, "Cognitive Bias Codex"), " by John Manoogian III, with categories by Buster Benson, based on Wikipedia's list."));
+      h("p", { className: "soft small gap" }, "After the ", h("a", { href: "https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg" }, "Cognitive Bias Codex"), " by John Manoogian III, with categories by Buster Benson, based on Wikipedia's list. Shared under ", h("a", { href: "https://creativecommons.org/licenses/by-sa/4.0/" }, "CC BY-SA 4.0"), "."));
     const update = () => {
       query = search.value;
       const q = query.trim().toLowerCase();
