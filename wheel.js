@@ -82,6 +82,7 @@
         titles.setAttribute("font-size", 18 * u);
       }
       leavesEl.setAttribute("font-size", G.font);
+      leaves.forEach((l) => { l.len = l.text.getComputedTextLength(); });
       titles.style.display = dial ? "none" : "";
       if (dial) { powerTo = power = 1; focus = focusTo = Math.PI / 2; spinTo(selected || hover || order[0], true); }
       else { rot = 0; rotTo = null; speed = 0; hover = null; refocus(); }
@@ -97,6 +98,13 @@
     const px = (a, r) => (G.cx + r * Math.sin(a)).toFixed(1) + " " + (G.cy - r * Math.cos(a)).toFixed(1);
     const link = (a, ra, b, rb) => { const m = (ra + rb) / 2; return `M${px(a, ra)}C${px(a, m)} ${px(b, m)} ${px(b, rb)}`; };
 
+    /* The largest scale at which a label still ends inside the stage, above and below. */
+    function room(l, a) {
+      if (dial) return G.mag;
+      const c = Math.abs(Math.cos(a));
+      return c < 0.3 ? G.mag : Math.max(0.5, Math.min(G.mag, (G.cy / c - G.leaf) / (l.len * 1.08 + 12)));
+    }
+
     function draw() {
       for (const l of leaves) {
         const [a, m] = warp(l.a);
@@ -111,7 +119,7 @@
           l.text.setAttribute("x", flip ? -9 : 9);
         }
         const deg = (a * 180) / Math.PI - 90 + (flip ? 180 : 0);
-        l.g.setAttribute("transform", `translate(${px(a, G.leaf)})rotate(${deg.toFixed(2)})scale(${Math.min(dial ? G.mag : G.mag * (1 - 0.22 * Math.cos(a) ** 4), Math.max(0.5, m)).toFixed(3)})`);
+        l.g.setAttribute("transform", `translate(${px(a, G.leaf)})rotate(${deg.toFixed(2)})scale(${Math.min(room(l, a), Math.max(0.5, m)).toFixed(3)})`);
         l.twig.setAttribute("d", link(warp(l.ga)[0], G.group, a, G.leaf - 4));
       }
       for (const g of groups) {
@@ -237,6 +245,7 @@
       measure,
     };
     new ResizeObserver(measure).observe(svg);
+    document.fonts?.ready.then(measure);
     return api;
   };
 })();
