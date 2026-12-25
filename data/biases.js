@@ -41,7 +41,7 @@ Congruence bias||w|We test our own theory directly and never test the alternativ
 Post-purchase rationalization|Choice-supportive_bias|m|After buying, we find reasons why it was a good buy.|The coat was expensive, but think of the cost per wear.
 Choice-supportive bias||s|We remember our past choices as better than they were.|The university you picked was the right one. You barely recall why you hesitated.
 Selective perception||p|Expectations filter what we perceive in the first place.|Two sets of fans watch the same match and see two different referees.
-Observer-expectancy effect||w|What a researcher expects can leak out and change how the subjects behave.|A teacher told that certain pupils are gifted treats them so, and they improve.
+Observer-expectancy effect||w|What a researcher expects can leak out and change how the subjects behave.|A teacher who's told that certain pupils are gifted treats them so, and they tend to do slightly better.
 Experimenter's bias|Observer-expectancy_effect|w|People running a test tend to trust results that fit and doubt those that don't.|The A/B test you lost gets run again. The one you won doesn't.
 Observer effect|Hawthorne_effect|w|People behave differently when they know they're being watched.|Everyone drives beautifully next to a police car.
 Expectation bias|Observer-expectancy_effect|w|Results that fit our expectations get waved through, others get checked twice.|The figure looks about right, so nobody opens the formula.
@@ -95,7 +95,7 @@ Well-traveled road effect|Well_travelled_road_effect|r|Familiar routes feel shor
 Mental accounting||m|We treat money differently depending on where it came from or what it's for.|The tax refund goes on a treat while the overdraft keeps running.
 Appeal to probability fallacy|Appeal_to_probability|b|Because something could happen, we take it as certain that it will.|Anything can be hacked, so why bother with a password.
 Normalcy bias||w|We underestimate a disaster because things have always been normal so far.|The fire alarm goes off, and everybody finishes their coffee.
-Murphy's law||b|"Anything that can go wrong will." We remember the times it did.|The toast always lands butter side down. You never counted.
+Murphy's law||b|"Anything that can go wrong will." We remember the times it did.|The other queue is always faster. You never counted.
 Zero-sum bias|Zero-sum_thinking|p|We assume that one person's gain has to be another's loss.|A colleague gets praise, and it feels as if there's less left for you.
 Survivorship bias||b|We study what made it through and forget what didn't.|Every famous dropout founder is famous. The other dropouts don't give talks.
 Subadditivity effect||b|The parts seem more likely than the whole they add up to.|People rate "death by cancer, heart disease or other natural causes" higher than "natural causes".
@@ -125,7 +125,7 @@ Restraint bias||s|We overestimate our power to resist temptation.|You buy the bi
 Self-consistency bias|List_of_cognitive_biases|r|We remember our past views as being the same as our present ones.|You were always against it. Your old messages disagree.
 # fast | Need to act fast
 > To act, we must feel confident that we matter and can make an impact
-Overconfidence effect||s|We are more certain than we are correct.|When people say they're 99% sure, they're wrong far more than one time in a hundred.
+Overconfidence effect||s|We are more certain than we are correct.|In one study, answers that people were completely certain of were wrong about one time in five.
 Social desirability bias|Social-desirability_bias|s|We give the answers that make us look good.|You told the dentist you floss every day.
 Third-person effect||b|We believe the media influences other people more than ourselves.|Advertising doesn't work on you. You just happen to like that brand.
 False consensus effect||p|We overestimate how many people think like us.|Everyone you know voted the same way, so how did they lose?
@@ -139,7 +139,7 @@ Barnum effect||s|Another name for the Forer effect: statements that fit everyone
 Self-serving bias||s|Success is our doing. Failure is somebody else's.|You got an A. The teacher gave you a D.
 Actor-observer bias|Actor–observer_asymmetry|p|We explain our own actions by the situation, other people's by their character.|You're late because of traffic. He's late because he's unreliable.
 Illusion of control||s|We think we influence things that are down to chance.|You throw the dice harder when you need a six.
-Illusory superiority||s|We overrate our own qualities compared with other people's.|In one well-known US survey, 93% called themselves better drivers than the median.
+Illusory superiority||s|We overrate our own qualities compared with other people's.|In a US study, 93% believed they were better drivers than the median.
 Fundamental attribution error||p|We explain what people do by who they are and overlook their situation.|The waiter is rude. Or he's on his eleventh hour.
 Defensive attribution hypothesis||p|The more an accident could happen to us, the more we need someone to blame.|"I'd never have parked there", you say, and feel a little safer.
 Trait ascription bias||p|We see ourselves as many-sided and others as predictable.|You have moods. Your colleague has a personality.
@@ -175,7 +175,7 @@ Status quo bias||m|We prefer things to stay as they are.|You still pay the tarif
 Ambiguity bias|Ambiguity_effect|m|We avoid options when we don't know the odds.|You order the usual, because the special might be anything.
 Information bias|Information_bias_(psychology)|w|We want more information even when it can't change what we'll do.|One more report before the decision that everyone has already made.
 Belief bias||b|We judge an argument by whether we like its conclusion.|The logic has a hole, but the ending is right, so you let it through.
-Rhyme-as-reason effect||b|If it rhymes, it seems truer.|"An apple a day keeps the doctor away." No study found that.
+Rhyme-as-reason effect||b|If it rhymes, it seems truer.|"An apple a day keeps the doctor away." A study of over 8,000 adults didn't find it.
 Bike-shedding effect|Law_of_triviality|w|Another name for the law of triviality, after a committee debating a bike shed.|The reactor was approved in two minutes. The shed roof took an hour.
 Law of triviality||w|Groups spend the most time on the least important things, because everyone understands them.|An hour on the logo, five minutes on the budget.
 Conjunction fallacy||b|A detailed story feels more likely than a general one, though it can't be.|"A flood kills a thousand" seems less likely than "an earthquake causes a flood that kills a thousand".

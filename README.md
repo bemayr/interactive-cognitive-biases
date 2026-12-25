@@ -29,6 +29,7 @@ It writes `index.html`, a page for each bias in `bias/`, `situation/`, the sitem
 | --- | --- |
 | `data/biases.js` | names, groups, explanations, examples, close relatives |
 | `data/situations.js` | observations and example situations |
+| `data/sources.js` | the studies behind the entries, with DOIs |
 | `demos.js` | the experiments |
 | `wheel.js` | layout, magnification and the mobile dial |
 | `catalog.js` | turns the data into objects, for the page and the build |

@@ -71,7 +71,7 @@
         e.currentTarget.remove(); slider.disabled = true;
         root.append(answer(
           `You said ${slider.value}%. The answer is 28%: 54 of 193 members.`,
-          `The ${n} was picked at random, and the page only ever picks 10 or 65. In the original experiment, people who saw 10 guessed 25% on average, and those who saw 65 guessed 45%.`), again(root, anchoring));
+          `The ${n} was picked at random, and the page only ever picks 10 or 65. In the original experiment, the typical (median) guess was 25% after seeing 10, and 45% after seeing 65.`), again(root, anchoring));
       }));
     const o = ["Higher", "Lower"].map((l) => h("button", { type: "button", className: "option", onclick: (e) => {
       o.forEach((x) => { x.disabled = true; }); e.currentTarget.classList.add("chosen"); second();
@@ -187,7 +187,8 @@
         root.append(answer("The rule: each number is larger than the one before. That's all.",
           count === 0 ? "You didn't test anything, which is one way of being sure."
             : no === 0 ? `You tested ${count === 1 ? "one triple" : count + " triples"}, and every one fitted. That's the trap: we try examples we expect to be right, and those can't show us that we're wrong.`
-            : `You tested ${count}, and ${no === 1 ? "one of them" : no + " of them"} didn't fit. Those were the useful ones. Most people only try examples they expect to work.`), again(root, triples));
+            : `You tested ${count}, and ${no === 1 ? "one of them" : no + " of them"} didn't fit. Those were the useful ones.`,
+          "In the original study, 6 of 29 people got it right straight away. They had tested more, and tried more examples that could prove them wrong."), again(root, triples));
       }));
   };
 
@@ -198,7 +199,7 @@
     const res = p("");
     const run = () => { res.textContent = `One simulated year: ${year(15)} such days in the small hospital, ${year(45)} in the large one.`; };
     run();
-    return [a === 0 ? "Right, the small one." : "The small one, by a wide margin.", res, "The fewer births, the more easily a day tips to one side. Most people say it makes no difference.", btn("Simulate another year", run)];
+    return [a === 0 ? "Right, the small one." : "The small one, by a wide margin.", res, "The fewer births, the more easily a day tips to one side. In the original study, more than half said it makes no difference.", btn("Simulate another year", run)];
   })(root);
 
   const plane = (root) => {
@@ -221,7 +222,7 @@
         const good = part === "engines" || part === "cockpit";
         root.append(answer(
           good ? `Yes, ${parts[part]}. There are no holes there because planes hit there didn't come back.` : `You chose ${parts[part]}. But these planes made it home, so holes there can be survived.`,
-          "The statistician Abraham Wald pointed this out in the Second World War: put the armour where the returning planes have no holes."));
+          "The statistician Abraham Wald worked on this problem in the Second World War. The story is usually told more neatly than the records support, but the reasoning holds: look at where the returning planes have no holes."));
       };
       el.addEventListener("click", choose);
       el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
@@ -296,7 +297,7 @@
           e.currentTarget.remove(); boxes.forEach((b) => { b.disabled = true; });
           root.append(answer(boxes[2].classList.contains("chosen")
             ? "“Sleep” was never there. You remember it because everything else was about it."
-            : "Well done: “sleep” was never there. Roughly half of all people remember it clearly.", "Memory stores the gist, then rebuilds the details to match."));
+            : "Well done: “sleep” was never there. In the original experiments, 40 to 55% of people wrote it down.", "Memory stores the gist, then rebuilds the details to match."));
         }));
       })));
   };
@@ -310,7 +311,7 @@
         root.querySelector(".answer")?.remove();
         const v = +slider.value;
         root.append(answer(v <= 100 ? "You'd play an even bet, or worse. That's unusual." : `From 101 on, the bet is in your favour. You asked for ${v}, so losing 100 weighs about ${(v / 100).toFixed(1)} times as much to you as winning 100.`,
-          "Many people ask for around 200."));
+          "Averaged over 150 studies, losses weigh about twice as much as gains."));
       }));
   };
 
@@ -331,7 +332,7 @@
         el.append(h("p", { className: "result" }, `${hit ? "Inside" : "Outside"}. It's ${f(v)}.`));
       });
       form.querySelector(".btn").remove();
-      root.append(answer(`${ok} of 5 were inside your range.`, "If you'd been as sure as you were asked to be, four or five would be. Most people get two or three, because their ranges are too narrow. You were free to make them as wide as you liked."));
+      root.append(answer(`${ok} of 5 were inside your range.`, "If you'd been as sure as you were asked to be, four or five would be. In studies, people catch far fewer, because their ranges are too narrow. You were free to make them as wide as you liked."));
     } }, ...items.map((x) => x.el), h("button", { className: "btn" }, "Check"));
     root.append(p("For each question, give a range that you're 90% sure contains the answer."), form);
   };
@@ -363,11 +364,11 @@
     ], ([a, b]) => [a === 0 && b === 1 ? "You waited the second time, but not the first." : a === b ? "You were consistent. Many people take the money today, and are patient once it's a year away." : "That's the rarer way round.", "It's the same deal both times: ten more for one month of waiting. In a year, the second question becomes the first."]),
     "Money illusion": choices([
       { q: "Who's doing better after a year? Ann got a 2% raise while prices stayed the same. Ben got a 5% raise while prices went up by 4%.", options: ["Ann", "Ben"] },
-    ], ([a]) => [a ? "Ann is. Her money buys 2% more, Ben's only about 1%." : "Right. Her money buys 2% more, Ben's only about 1%.", "Asked who's happier, though, most people say Ben."]),
+    ], ([a]) => [a ? "Ann is. Her money buys 2% more, Ben's only about 1%." : "Right. Her money buys 2% more, Ben's only about 1%.", "Asked who's happier, though, 64% in the original study picked the one with the 5% raise."]),
     "Mental accounting": choices([
       { q: "You're at the theatre to buy a ticket for 20, and notice that you've lost a 20 note. Do you still buy the ticket?", options: ["Yes", "No"] },
       { q: "Another evening. You've bought the ticket for 20 already, and notice that you've lost it. Do you buy another one?", options: ["Yes", "No"] },
-    ], ([a, b]) => [a === b ? "You treated both the same." : "You treated them differently, as many do.", "Either way, you're 20 poorer and standing outside a theatre. In the original study, 88% bought a ticket after losing the note, but only 46% after losing the ticket. The second one felt like paying 40 for a play."]),
+    ], ([a, b]) => [a === b ? "You treated both the same." : "You treated them differently, as many do.", "Either way, you're 20 poorer and standing outside a theatre. In the original study, 88% would buy a ticket after losing the note, but only 46% after losing the ticket. The second one felt like paying 40 for a play."]),
     "Omission bias": choices([
       { q: "A disease kills 10 in 10,000 children. A vaccine prevents it, but its side effects kill 5 in 10,000. Do you vaccinate your child? (The numbers are made up.)", options: ["Yes", "No"] },
     ], ([a]) => [a ? "Then the risk for your child is twice as high." : "That halves the risk for your child.", "Many people hesitate, because a death caused by something they did feels worse than one they let happen."]),
@@ -386,6 +387,6 @@
     ], ([a]) => [a ? "The other one, by far." : "Right, by far.", "From 30 to 40 saves five minutes, from 100 to 130 less than a minute and a half. The faster you already are, the less there is to gain."]),
     "Illusory superiority": choices([
       { q: "Compared with everybody else on the road, how well do you drive (or cycle)?", options: ["Worse than most", "About average", "Better than most"] },
-    ], ([a]) => [a === 2 ? "So does almost everyone." : "A rare answer.", "In a well-known study from 1981, 93% of the American students asked put themselves in the better half."]),
+    ], ([a]) => [a === 2 ? "So does almost everyone." : "A rare answer.", "In a study from 1981, 93% of the American students asked put themselves in the better half. Of the Swedish ones, 69% did."]),
   };
 })();

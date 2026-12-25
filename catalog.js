@@ -29,6 +29,10 @@ window.CATALOG = (() => {
   };
   /* Situations in which a bias is typically found, with the reason. */
   const signs = (b) => window.OBSERVATIONS.filter((o) => o.why[b.name]).map((o) => ({ text: o.text, reason: o.why[b.name] }));
+  const sources = (b) => (window.SOURCES[b.name] || "").split(" ").filter(Boolean).map((k) => {
+    const [who, title, where, doi] = window.STUDIES[k];
+    return { who, title, where, url: doi && "https://doi.org/" + doi.split("/").map(encodeURIComponent).join("/") };
+  });
   const TITLES = { home: "Cognitive biases: all 188 on an interactive wheel", situation: "Which cognitive bias was it? Describe a situation" };
-  return { PLACES, sections, biases, byId, byName, related, signs, TITLES };
+  return { PLACES, sections, biases, byId, byName, related, signs, sources, TITLES };
 })();

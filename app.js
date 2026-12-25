@@ -1,6 +1,6 @@
 (() => {
   /* ---------- data ---------- */
-  const { PLACES, sections, biases, byId, byName, related, signs, TITLES } = window.CATALOG;
+  const { PLACES, sections, biases, byId, byName, related, signs, sources, TITLES } = window.CATALOG;
   for (const b of biases) b.demo = window.DEMOS[b.name];
 
   /* Every bias has its own address and its own page (see build.js). Opened as a local file, it's all one page. */
@@ -122,7 +122,10 @@
       h("p", {}, b.group.text + "."),
       h("h2", { className: "gap" }, "Close relatives"),
       names(related(b)),
-      h("p", { className: "gap" }, h("a", { href: b.wiki }, "Read more on Wikipedia")),
+      h("h2", { className: "gap" }, "Sources"),
+      h("ul", { className: "list tight sources" },
+        ...sources(b).map((x) => h("li", {}, x.who + ". ", x.url ? h("a", { href: x.url }, x.title) : x.title, ". " + x.where + ".")),
+        h("li", {}, h("a", { href: b.wiki }, "Wikipedia"))),
     ].filter(Boolean);
   }
   function detail(b, from) {

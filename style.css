@@ -90,6 +90,7 @@ summary { cursor: pointer; padding: 4px 0; }
 .list a { font-weight: 700; text-decoration: none; color: var(--c); }
 .list a:hover { text-decoration: underline; }
 
+.list.sources a { font-weight: 400; text-decoration: underline; color: inherit; overflow-wrap: anywhere; }
 .checks label { display: flex; gap: 12px; padding: 6px 0; cursor: pointer; line-height: 1.4; }
 .checks input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ink); }
 .checks q { color: var(--soft); }

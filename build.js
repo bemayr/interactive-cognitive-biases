@@ -8,8 +8,8 @@ const SITE = "https://bemayr.github.io/interactive-cognitive-biases/"; // change
 
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ctx = vm.createContext({ window: {} });
-for (const f of ["data/biases.js", "data/situations.js", "catalog.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, f), "utf8"), ctx);
-const { sections, biases, related, signs, TITLES } = ctx.window.CATALOG;
+for (const f of ["data/biases.js", "data/situations.js", "data/sources.js", "catalog.js"]) vm.runInContext(fs.readFileSync(path.join(__dirname, f), "utf8"), ctx);
+const { sections, biases, related, signs, sources, TITLES } = ctx.window.CATALOG;
 
 const e = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const url = (b) => `bias/${b.id}/`;
@@ -68,6 +68,7 @@ function page({ at, view, title, description, social, body, data }) {
 </main>
 <script src="data/biases.js"></script>
 <script src="data/situations.js"></script>
+<script src="data/sources.js"></script>
 <script src="catalog.js"></script>
 <script src="demos.js"></script>
 <script src="wheel.js"></script>
@@ -130,7 +131,8 @@ ${s.length ? `<h2 class="gap">When to suspect it</h2>\n<ul class="list tight">${
 <p>${e(b.group.text)}.</p>
 <h2 class="gap">Close relatives</h2>
 ${links(related(b))}
-<p class="gap"><a href="${e(b.wiki)}">Read more on Wikipedia</a></p>
+<h2 class="gap">Sources</h2>
+<ul class="list tight sources">${sources(b).map((x) => `<li>${e(x.who)}. ${x.url ? `<a href="${e(x.url)}">${e(x.title)}</a>` : e(x.title)}. ${e(x.where)}.</li>`).join("\n")}<li><a href="${e(b.wiki)}">Wikipedia</a></li></ul>
 <p class="names"><a href="${url(step(-1))}">Previous</a> <a href="${url(step(1))}">Next</a></p>
 </article>`,
   }));
