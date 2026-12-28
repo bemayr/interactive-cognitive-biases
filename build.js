@@ -18,7 +18,7 @@ const CODEX = "https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.s
 const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
 const setId = SITE + "#biases";
 
-function page({ at, view, title, description, social, body, data }) {
+function page({ at, view, title, description, social, teaser = description, body, data }) {
   const base = "../".repeat(at.split("/").length - 1) || "./";
   const nav = (name) => (view === name ? ' aria-current="page"' : "");
   const brand = `<a href="./"><img src="favicon.svg" alt="" width="30" height="30"><span>Cognitive biases</span></a>`;
@@ -34,7 +34,7 @@ function page({ at, view, title, description, social, body, data }) {
 <meta property="og:type" content="${view === "bias" ? "article" : "website"}">
 <meta property="og:site_name" content="Cognitive biases">
 <meta property="og:title" content="${e(social)}">
-<meta property="og:description" content="${e(description)}">
+<meta property="og:description" content="${e(teaser)}">
 <meta property="og:url" content="${SITE}${at}">
 <meta property="og:image" content="${SITE}og.png">
 <meta property="og:image:type" content="image/png">
@@ -89,7 +89,8 @@ const termSet = {
 };
 const credits = `<p class="soft small gap">After the <a href="${CODEX}">Cognitive Bias Codex</a> by John Manoogian III, with categories by Buster Benson, based on Wikipedia's list. Shared under <a href="${LICENSE}">CC BY-SA 4.0</a>.</p>`;
 write("index.html", page({
-  at: "", view: "home", title: TITLES.home, social: "Cognitive biases, on one wheel", description: homeText,
+  at: "", view: "home", title: TITLES.home, social: "188 cognitive biases on one wheel", description: homeText,
+  teaser: "Spin it, read what each one means, and try a few on yourself. Or describe something that happened and see which biases fit.",
   data: [{ "@type": "WebSite", name: "Cognitive biases", url: SITE, inLanguage: "en", license: LICENSE },
     { ...termSet, hasDefinedTerm: biases.map((b) => ({ "@type": "DefinedTerm", name: b.name, description: b.what, url: SITE + url(b) })) }],
   body: `<div class="stack">
