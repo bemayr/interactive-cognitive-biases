@@ -1,6 +1,6 @@
 # Interactive cognitive biases
 
-https://bemayr.github.io/interactive-cognitive-biases/
+https://biaswheel.com/
 
 All 188 biases of the Cognitive Bias Codex on one wheel, with a short explanation and an everyday example for each, and small experiments for some.
 

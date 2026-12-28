@@ -4,7 +4,7 @@
 
       node build.js
 */
-const SITE = "https://bemayr.github.io/interactive-cognitive-biases/"; // change this when the domain changes
+const SITE = "https://biaswheel.com/"; // change this when the domain changes
 
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ctx = vm.createContext({ window: {} });
